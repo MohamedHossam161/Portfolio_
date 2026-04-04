@@ -2,570 +2,466 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Mohamed Hossam — Portfolio</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
-
 <style>
-/* ══════ RESET & ROOT ══════ */
+/* ═══════════════════════════════════════════════
+   RESET & VARIABLES
+═══════════════════════════════════════════════ */
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth;font-size:16px;}
 
 :root{
-  /* Dark Theme (default) */
-  --bg:        #060608;
-  --bg2:       #0c0c12;
-  --surface:   rgba(255,255,255,0.042);
-  --surface2:  rgba(255,255,255,0.07);
-  --border:    rgba(255,255,255,0.08);
-  --border2:   rgba(255,255,255,0.14);
-  --text:      #f0eeff;
-  --text2:     #a09ab8;
-  --text3:     #5c576e;
-  /* Signature Accent: Electric Violet → Cyan */
+  --bg:        #06060a;
+  --bg2:       #0b0b12;
+  --surf:      rgba(255,255,255,0.04);
+  --surf2:     rgba(255,255,255,0.07);
+  --border:    rgba(255,255,255,0.07);
+  --border2:   rgba(255,255,255,0.13);
+  --text:      #eeeaff;
+  --text2:     #9b94bc;
+  --text3:     #524d64;
   --v1:        #7c3aed;
-  --v2:        #a855f7;
+  --v2:        #a78bfa;
   --c1:        #06b6d4;
-  --c2:        #22d3ee;
-  --pink:      #ec4899;
-  --green:     #22c55e;
-  --orange:    #f97316;
-  --grad:      linear-gradient(135deg,#7c3aed,#a855f7,#06b6d4);
+  --c2:        #67e8f9;
+  --pk:        #f472b6;
+  --gr:        #4ade80;
+  --or:        #fb923c;
+  --ye:        #facc15;
+  --grad:      linear-gradient(135deg,#7c3aed,#a78bfa 50%,#06b6d4);
   --grad2:     linear-gradient(135deg,#06b6d4,#7c3aed);
-  --glow-v:    0 0 40px rgba(124,58,237,0.35);
-  --glow-c:    0 0 40px rgba(6,182,212,0.35);
-  --shadow:    0 25px 60px -15px rgba(0,0,0,0.7);
-  --nav-bg:    rgba(6,6,8,0.82);
+  --gv:        0 0 40px rgba(124,58,237,.35);
+  --gc:        0 0 40px rgba(6,182,212,.35);
+  --shadow:    0 30px 70px -20px rgba(0,0,0,.75);
+  --shadowSm:  0 8px 32px rgba(0,0,0,.4);
+  --nav-bg:    rgba(6,6,10,0.85);
+  --radius:    24px;
 }
 body.light{
-  --bg:        #f5f4ff;
-  --bg2:       #eeedf8;
-  --surface:   rgba(255,255,255,0.85);
-  --surface2:  rgba(255,255,255,0.98);
-  --border:    rgba(124,58,237,0.1);
-  --border2:   rgba(124,58,237,0.2);
-  --text:      #0e0c1a;
-  --text2:     #4a4566;
-  --text3:     #9490aa;
-  --glow-v:    0 0 30px rgba(124,58,237,0.18);
-  --nav-bg:    rgba(245,244,255,0.88);
-  --shadow:    0 25px 60px -15px rgba(124,58,237,0.15);
+  --bg:#f4f3ff; --bg2:#ebe9f8;
+  --surf:rgba(255,255,255,0.85); --surf2:rgba(255,255,255,0.98);
+  --border:rgba(124,58,237,0.09); --border2:rgba(124,58,237,0.18);
+  --text:#0e0b1a; --text2:#4a4266; --text3:#9b97b2;
+  --shadow:0 20px 60px -15px rgba(124,58,237,.14);
+  --shadowSm:0 6px 24px rgba(124,58,237,.1);
+  --nav-bg:rgba(244,243,255,0.88);
 }
 
 body{
   font-family:'Cairo','Outfit',sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  overflow-x:hidden;
-  transition:background .5s,color .5s;
+  background:var(--bg);color:var(--text);
+  overflow-x:hidden;transition:background .45s,color .45s;
+  -webkit-font-smoothing:antialiased;
 }
 body[dir="ltr"]{font-family:'Outfit','Cairo',sans-serif;}
 
-/* ══════ CURSOR ══════ */
-.cur{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--v2);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s;}
-.cur-r{position:fixed;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(168,85,247,0.5);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease-out;}
-.cur.big{width:6px;height:6px;}
-.cur-r.big{width:55px;height:55px;border-color:rgba(6,182,212,0.4);}
-
-/* ══════ ORBS BACKGROUND ══════ */
-.orbs{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:0.18;animation:driftOrb linear infinite;}
-.orb1{width:600px;height:600px;background:#7c3aed;top:-200px;left:-150px;animation-duration:22s;}
-.orb2{width:500px;height:500px;background:#06b6d4;bottom:-150px;right:-100px;animation-duration:28s;animation-direction:reverse;}
-.orb3{width:350px;height:350px;background:#ec4899;top:40%;left:40%;animation-duration:18s;opacity:0.1;}
-body.light .orb{opacity:0.07;}
-
-@keyframes driftOrb{
-  0%  {transform:translate(0,0) scale(1);}
-  25% {transform:translate(80px,-60px) scale(1.08);}
-  50% {transform:translate(-40px,80px) scale(0.94);}
-  75% {transform:translate(60px,40px) scale(1.04);}
-  100%{transform:translate(0,0) scale(1);}
-}
-
-/* Grid overlay */
-.grid-overlay{position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:linear-gradient(rgba(124,58,237,0.03) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(124,58,237,0.03) 1px,transparent 1px);
-  background-size:60px 60px;
-}
-body.light .grid-overlay{background-image:linear-gradient(rgba(124,58,237,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(124,58,237,0.06) 1px,transparent 1px);}
-
-/* ══════ SCROLLBAR ══════ */
+/* SCROLLBAR */
 ::-webkit-scrollbar{width:4px;}
 ::-webkit-scrollbar-track{background:var(--bg);}
-::-webkit-scrollbar-thumb{background:var(--v1);border-radius:10px;}
+::-webkit-scrollbar-thumb{background:var(--v1);border-radius:99px;}
 
-/* ══════ NAVBAR ══════ */
+/* ═══════════════════════════════════════════════
+   BACKGROUND LAYERS
+═══════════════════════════════════════════════ */
+.orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.15;}
+.orb1{width:min(700px,90vw);height:min(700px,90vw);background:#7c3aed;top:-20%;left:-15%;animation:dO 24s ease-in-out infinite;}
+.orb2{width:min(550px,80vw);height:min(550px,80vw);background:#06b6d4;bottom:-15%;right:-10%;animation:dO 30s ease-in-out infinite reverse;}
+.orb3{width:min(400px,70vw);height:min(400px,70vw);background:#f472b6;top:45%;left:45%;animation:dO 18s ease-in-out infinite 4s;opacity:.08;}
+body.light .orb{opacity:.06;}
+@keyframes dO{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(60px,-50px) scale(1.08);}66%{transform:translate(-40px,60px) scale(.94);}}
+
+.grid-bg{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(124,58,237,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(124,58,237,.025) 1px,transparent 1px);
+  background-size:55px 55px;
+}
+body.light .grid-bg{
+  background-image:linear-gradient(rgba(124,58,237,.05) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(124,58,237,.05) 1px,transparent 1px);
+}
+
+/* ═══════════════════════════════════════════════
+   CURSOR (desktop only)
+═══════════════════════════════════════════════ */
+@media(pointer:fine){
+  .cur,.cur-r{display:block;}
+}
+.cur{position:fixed;width:9px;height:9px;border-radius:50%;background:var(--v2);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;display:none;}
+.cur-r{position:fixed;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(167,139,250,.5);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);display:none;}
+.cur.on{width:5px;height:5px;}
+.cur-r.on{width:52px;height:52px;border-color:rgba(6,182,212,.4);}
+
+/* ═══════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════ */
 nav{
-  position:fixed;top:0;left:0;right:0;z-index:1000;
+  position:fixed;top:0;inset-inline:0;z-index:1000;
   background:var(--nav-bg);
-  backdrop-filter:blur(28px) saturate(2);
-  -webkit-backdrop-filter:blur(28px) saturate(2);
+  backdrop-filter:blur(28px) saturate(2);-webkit-backdrop-filter:blur(28px) saturate(2);
   border-bottom:1px solid var(--border);
-  height:68px;padding:0 6%;
+  height:64px;padding:0 clamp(16px,5%,80px);
   display:flex;align-items:center;justify-content:space-between;
-  transition:all .4s;
+  transition:background .4s,box-shadow .3s;
 }
-nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,0.3);}
+nav.scrolled{box-shadow:0 4px 28px rgba(0,0,0,.35);}
 .logo{
-  font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;
+  font-family:'Syne',sans-serif;font-size:1.55rem;font-weight:800;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  text-decoration:none;letter-spacing:1px;
+  text-decoration:none;letter-spacing:.5px;flex-shrink:0;
 }
-.nav-links{display:flex;list-style:none;align-items:center;gap:4px;}
-.nav-links a{
-  padding:6px 14px;border-radius:50px;font-size:0.78rem;font-weight:700;
+.nl{display:flex;list-style:none;gap:2px;}
+.nl a{
+  padding:5px 13px;border-radius:50px;font-size:.75rem;font-weight:700;
   letter-spacing:1.2px;text-transform:uppercase;color:var(--text2);
-  text-decoration:none;transition:all .3s;border:1px solid transparent;
+  text-decoration:none;transition:all .3s;border:1px solid transparent;white-space:nowrap;
 }
-.nav-links a:hover,.nav-links a.active{
-  color:var(--v2);background:rgba(124,58,237,0.1);border-color:rgba(124,58,237,0.2);
+.nl a:hover,.nl a.active{color:var(--v2);background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.2);}
+.nc{display:flex;gap:8px;align-items:center;flex-shrink:0;}
+.nb{
+  height:34px;padding:0 14px;border-radius:50px;border:1px solid var(--border2);
+  background:var(--surf2);color:var(--text2);cursor:pointer;
+  font-family:'Cairo','Outfit',sans-serif;font-size:.72rem;font-weight:700;
+  display:flex;align-items:center;gap:6px;transition:all .3s;white-space:nowrap;
 }
-.nav-controls{display:flex;gap:8px;align-items:center;}
-.nbtn{
-  height:36px;padding:0 14px;border-radius:50px;border:1px solid var(--border2);
-  background:var(--surface2);color:var(--text2);cursor:pointer;
-  font-family:'Cairo','Outfit',sans-serif;font-size:0.75rem;font-weight:700;
-  display:flex;align-items:center;gap:6px;transition:all .3s;letter-spacing:0.5px;
-}
-.nbtn:hover{border-color:var(--v2);color:var(--v2);background:rgba(124,58,237,0.08);}
-.hburg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
-.hburg span{width:22px;height:2px;background:var(--text2);border-radius:2px;transition:all .3s;display:block;}
-
-/* ══════ MOBILE MENU ══════ */
-.mob-menu{
-  display:none;position:fixed;top:68px;inset-inline:0;z-index:999;
+.nb:hover{border-color:var(--v2);color:var(--v2);background:rgba(124,58,237,.08);}
+.hb{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;flex-shrink:0;}
+.hb span{width:22px;height:2px;background:var(--text2);border-radius:2px;transition:all .3s;display:block;}
+.mob{
+  display:none;position:fixed;top:64px;inset-inline:0;z-index:999;
   background:var(--nav-bg);backdrop-filter:blur(28px);
-  border-bottom:1px solid var(--border);
-  padding:16px 6%;flex-direction:column;gap:6px;
+  border-bottom:1px solid var(--border);padding:14px clamp(16px,5%,80px);
+  flex-direction:column;gap:4px;
 }
-.mob-menu.open{display:flex;}
-.mob-menu a{padding:12px 16px;border-radius:12px;font-size:0.88rem;font-weight:700;
-  text-transform:uppercase;letter-spacing:1px;color:var(--text2);text-decoration:none;transition:all .3s;}
-.mob-menu a:hover{background:rgba(124,58,237,0.1);color:var(--v2);}
-
-/* ══════ SECTIONS ══════ */
-section{position:relative;z-index:2;padding:110px 7%;}
-.alt-bg{background:var(--bg2);}
-
-/* Section header */
-.sh{display:inline-flex;align-items:center;gap:8px;font-size:0.7rem;font-weight:700;
-  letter-spacing:3px;text-transform:uppercase;color:var(--v2);margin-bottom:14px;}
-.sh-line{width:28px;height:1.5px;background:var(--grad);border-radius:2px;}
-
-.st{
-  font-family:'Syne',sans-serif;
-  font-size:clamp(2.6rem,4.5vw,4rem);font-weight:800;line-height:1.05;
-  color:var(--text);margin-bottom:14px;
+.mob.open{display:flex;}
+.mob a{
+  padding:11px 16px;border-radius:12px;font-size:.86rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:1px;color:var(--text2);text-decoration:none;transition:all .3s;
 }
+.mob a:hover{background:rgba(124,58,237,.1);color:var(--v2);}
+
+/* ═══════════════════════════════════════════════
+   SECTIONS BASE
+═══════════════════════════════════════════════ */
+section{position:relative;z-index:2;padding:clamp(80px,10vw,120px) clamp(16px,7%,100px);}
+.alt{background:var(--bg2);}
+
+.sh{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--v2);margin-bottom:12px;}
+.sh-l{width:26px;height:1.5px;background:var(--grad);border-radius:2px;}
+.st{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,4.5vw,3.8rem);font-weight:800;line-height:1.05;color:var(--text);margin-bottom:12px;}
 .st span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-.ss{font-size:1rem;color:var(--text2);line-height:1.85;max-width:500px;}
+.ss{font-size:clamp(.9rem,1.5vw,1rem);color:var(--text2);line-height:1.85;max-width:500px;}
 
-/* ══════ HERO ══════ */
+/* ═══════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════ */
+.bv{
+  padding:clamp(11px,1.5vw,14px) clamp(24px,3vw,36px);border-radius:14px;border:none;cursor:pointer;
+  background:var(--grad);color:#fff;font-family:'Cairo','Outfit',sans-serif;
+  font-weight:700;font-size:clamp(.85rem,1.5vw,.95rem);
+  transition:all .35s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 4px 22px rgba(124,58,237,.45);flex-shrink:0;
+}
+.bv:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(124,58,237,.6);}
+.bg{
+  padding:clamp(11px,1.5vw,14px) clamp(24px,3vw,36px);border-radius:14px;cursor:pointer;
+  border:1px solid var(--border2);background:var(--surf);
+  color:var(--text2);font-family:'Cairo','Outfit',sans-serif;font-weight:700;font-size:clamp(.85rem,1.5vw,.95rem);
+  transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  backdrop-filter:blur(12px);flex-shrink:0;
+}
+.bg:hover{border-color:var(--v2);color:var(--v2);transform:translateY(-3px);box-shadow:0 8px 22px rgba(124,58,237,.15);}
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
 .hero{
-  min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
-  align-items:center;padding:120px 7% 80px;gap:60px;
+  min-height:100svh;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  padding-top:clamp(90px,14vw,130px);padding-bottom:clamp(60px,8vw,90px);
+  gap:clamp(30px,5vw,70px);
 }
-.hero-left{display:flex;flex-direction:column;gap:26px;}
+.hl{display:flex;flex-direction:column;gap:clamp(18px,2.5vw,26px);}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;padding:7px 16px 7px 9px;
+  border-radius:50px;border:1px solid rgba(124,58,237,.3);background:rgba(124,58,237,.07);width:fit-content;
+}
+.pill-d{width:26px;height:26px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.62rem;flex-shrink:0;}
+.pill-t{font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--v2);}
+.blink-d{animation:blk .7s infinite;}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:0}}
 
-/* Pill badge */
-.h-pill{
-  display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;
-  border-radius:50px;border:1px solid rgba(124,58,237,0.3);
-  background:rgba(124,58,237,0.08);width:fit-content;
-}
-.h-pill-dot{width:28px;height:28px;border-radius:50%;background:var(--grad);
-  display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.7rem;flex-shrink:0;}
-.h-pill-txt{font-size:0.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--v2);}
-
-/* Name */
-.h-name{
-  font-family:'Syne',sans-serif;
-  font-size:clamp(3.8rem,6.5vw,6.5rem);font-weight:800;line-height:0.95;
-}
-.h-name .line1{display:block;color:var(--text);}
-.h-name .line2{
-  display:block;
-  background:var(--grad);background-size:200% auto;
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  animation:shine 4s linear infinite;
-}
+.hname{font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,6.2rem);font-weight:800;line-height:.95;}
+.hname .l1{display:block;color:var(--text);}
+.hname .l2{display:block;background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite;}
 @keyframes shine{to{background-position:200% center;}}
 
-/* Typed */
-.h-typed-wrap{display:flex;align-items:center;gap:10px;}
-.t-bar{width:3px;height:2rem;background:var(--v2);border-radius:2px;animation:blink .75s infinite;}
-@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
-.h-typed{font-size:1.2rem;font-weight:600;color:var(--text2);min-height:2rem;}
+.typed-w{display:flex;align-items:center;gap:10px;}
+.t-bar{width:3px;height:clamp(1.4rem,2vw,1.9rem);background:var(--v2);border-radius:2px;animation:blk .75s infinite;flex-shrink:0;}
+.typed{font-size:clamp(1rem,2vw,1.25rem);font-weight:600;color:var(--text2);min-height:clamp(1.4rem,2.2vw,1.9rem);}
 
-.h-desc{font-size:1rem;color:var(--text2);line-height:1.9;max-width:480px;}
+.hdesc{font-size:clamp(.9rem,1.5vw,1rem);color:var(--text2);line-height:1.9;max-width:480px;}
 
-/* CTA Buttons */
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;}
-.btn-vio{
-  padding:13px 34px;border-radius:14px;border:none;cursor:pointer;
-  background:var(--grad);color:#fff;font-family:'Cairo','Outfit',sans-serif;
-  font-weight:700;font-size:0.92rem;letter-spacing:0.3px;
-  transition:all .35s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
-  box-shadow:0 4px 24px rgba(124,58,237,0.4);
-}
-.btn-vio:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(124,58,237,0.55);}
-.btn-ghost{
-  padding:13px 34px;border-radius:14px;cursor:pointer;
-  border:1px solid var(--border2);background:var(--surface);
-  color:var(--text2);font-family:'Cairo','Outfit',sans-serif;font-weight:700;font-size:0.92rem;
-  transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
-  backdrop-filter:blur(12px);
-}
-.btn-ghost:hover{border-color:var(--v2);color:var(--v2);transform:translateY(-3px);box-shadow:0 8px 24px rgba(124,58,237,0.15);}
+.cta{display:flex;gap:12px;flex-wrap:wrap;}
 
-/* Hero Stats */
-.h-stats{display:flex;gap:28px;padding-top:22px;border-top:1px solid var(--border);}
-.h-stat{}
-.h-snum{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
-.h-slbl{font-size:0.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-top:2px;}
+.hstats{display:flex;gap:clamp(16px,3vw,28px);padding-top:clamp(16px,2vw,22px);border-top:1px solid var(--border);flex-wrap:wrap;}
+.hsnum{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,2.5vw,2.1rem);font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.hslbl{font-size:.67rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-top:3px;}
 
-/* Hero Right — Photo Frame */
-.hero-right{display:flex;align-items:center;justify-content:center;position:relative;}
-.h-frame{position:relative;width:360px;height:460px;}
-
-/* Spinning gradient ring */
-.h-ring{
-  position:absolute;inset:-12px;border-radius:36px;
-  background:conic-gradient(from 0deg,#7c3aed,#06b6d4,#ec4899,#7c3aed);
-  animation:spin 6s linear infinite;
-  filter:blur(2px);opacity:0.7;
-}
+/* Hero image frame */
+.hr{display:flex;align-items:center;justify-content:center;position:relative;}
+.hframe{position:relative;width:clamp(240px,35vw,360px);height:clamp(300px,45vw,460px);}
+.hring{position:absolute;inset:-12px;border-radius:36px;background:conic-gradient(from 0deg,#7c3aed,#06b6d4,#f472b6,#7c3aed);animation:spin 6s linear infinite;filter:blur(1.5px);opacity:.75;}
 @keyframes spin{to{transform:rotate(360deg);}}
-.h-ring-mask{
-  position:absolute;inset:3px;background:var(--bg);border-radius:32px;z-index:1;
-}
-body.light .h-ring-mask{background:var(--bg);}
-
-.h-photo{
-  position:relative;z-index:2;width:100%;height:100%;
-  border-radius:30px;overflow:hidden;
-  background:var(--surface2);
-  display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--border2);
-}
-.h-photo img{width:100%;height:100%;object-fit:cover;object-position:top;}
-.h-photo-ph{display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--text3);}
-.h-photo-ph i{font-size:5rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:0.6;}
-.h-photo-ph p{font-size:0.82rem;font-weight:600;opacity:0.5;}
+.hmask{position:absolute;inset:3px;background:var(--bg);border-radius:32px;z-index:1;transition:background .45s;}
+.hphoto{position:relative;z-index:2;width:100%;height:100%;border-radius:30px;overflow:hidden;background:var(--surf2);display:flex;align-items:center;justify-content:center;border:1px solid var(--border2);}
+.hphoto img{width:100%;height:100%;object-fit:cover;object-position:top center;}
+.hph{display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--text3);padding:24px;text-align:center;}
+.hph i{font-size:clamp(3rem,6vw,5rem);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.55;}
+.hph p{font-size:.78rem;font-weight:600;opacity:.45;}
+.hph p2{font-size:.65rem;opacity:.3;margin-top:4px;display:block;}
 
 /* Floating badges */
-.fbadge{
-  position:absolute;z-index:4;
-  background:var(--surface2);border:1px solid var(--border2);
-  border-radius:16px;backdrop-filter:blur(20px);
-  box-shadow:var(--shadow);
-}
-.fb-avail{bottom:24px;left:-34px;padding:12px 16px;
-  display:flex;align-items:center;gap:10px;animation:fl 4s ease-in-out infinite;}
-.fb-exp{top:18px;right:-30px;padding:16px 20px;text-align:center;animation:fl 5s 1s ease-in-out infinite;}
-@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.av-dot{width:9px;height:9px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 4px rgba(34,197,94,0.2);animation:pulse 2s infinite;}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(34,197,94,0.15)}50%{box-shadow:0 0 0 9px rgba(34,197,94,0.04)}}
-.av-txt{font-size:0.72rem;font-weight:700;color:var(--text);}
-.fb-num{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
-.fb-lbl{font-size:0.6rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:3px;}
+.fb{position:absolute;z-index:4;background:var(--surf2);border:1px solid var(--border2);border-radius:16px;backdrop-filter:blur(20px);box-shadow:var(--shadow);}
+.fb1{bottom:clamp(10px,4%,28px);left:clamp(-30px,-8%,-10px);padding:10px 14px;display:flex;align-items:center;gap:9px;animation:fl 4s ease-in-out infinite;}
+.fb2{top:clamp(10px,4%,22px);right:clamp(-24px,-7%,-8px);padding:14px 18px;text-align:center;animation:fl 5s 1s ease-in-out infinite;}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.avd{width:9px;height:9px;background:#4ade80;border-radius:50%;box-shadow:0 0 0 4px rgba(74,222,128,.2);animation:pp 2s infinite;flex-shrink:0;}
+@keyframes pp{0%,100%{box-shadow:0 0 0 4px rgba(74,222,128,.15)}50%{box-shadow:0 0 0 9px rgba(74,222,128,.04)}}
+.avt{font-size:.68rem;font-weight:700;color:var(--text);white-space:nowrap;}
+.fbnum{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+.fblbl{font-size:.58rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
 
-/* ══════ ABOUT ══════ */
-.about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center;margin-top:70px;}
+/* ═══════════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════════ */
+.ag{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,70px);align-items:center;margin-top:clamp(40px,6vw,70px);}
+.aiw{position:relative;}
+.aib{border-radius:28px;overflow:hidden;background:var(--surf2);border:1px solid var(--border2);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);}
+.aib img{width:100%;height:100%;object-fit:cover;}
+.aib-ph{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--text3);padding:30px;text-align:center;}
+.aib-ph i{font-size:3.5rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:.45;}
+.adeco{position:absolute;bottom:-18px;right:-18px;background:var(--grad);border-radius:20px;padding:16px 20px;box-shadow:0 12px 40px rgba(124,58,237,.5);}
+.adnum{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#fff;line-height:1;}
+.adlbl{font-size:.6rem;font-weight:700;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:1px;}
 
-.about-img-wrap{position:relative;}
-.about-img-box{
-  border-radius:30px;overflow:hidden;
-  background:var(--surface2);border:1px solid var(--border2);
-  aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;
-  box-shadow:var(--shadow);position:relative;
-}
-.about-img-box img{width:100%;height:100%;object-fit:cover;}
-.about-img-box::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,transparent 40%,rgba(6,6,8,0.6));
-  z-index:1;
-}
-body.light .about-img-box::before{background:linear-gradient(180deg,transparent 40%,rgba(245,244,255,0.5));}
-.about-img-ph{z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--text3);}
-.about-img-ph i{font-size:4rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:0.5;}
+.ac{display:flex;flex-direction:column;gap:clamp(18px,2.5vw,26px);}
+.ai{font-size:clamp(.9rem,1.4vw,1.02rem);line-height:2;color:var(--text2);}
+.ai strong{font-weight:800;color:var(--text);}
+.ai .hi{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
 
-.about-deco{
-  position:absolute;bottom:-20px;right:-20px;
-  background:var(--grad);border-radius:22px;padding:18px 22px;
-  box-shadow:0 12px 40px rgba(124,58,237,0.5);
-}
-.ad-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:#fff;line-height:1;}
-.ad-lbl{font-size:0.65rem;font-weight:700;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:1px;}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.icard{background:var(--surf);border:1px solid var(--border);border-radius:15px;padding:12px 14px;display:flex;align-items:center;gap:10px;transition:all .3s;}
+.icard:hover{border-color:rgba(124,58,237,.3);background:rgba(124,58,237,.04);transform:translateY(-2px);}
+.iico{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.88rem;}
+.ilbl{font-size:.63rem;font-weight:700;letter-spacing:.5px;color:var(--text3);}
+.ival{font-size:.84rem;font-weight:700;color:var(--text);}
 
-.about-content{display:flex;flex-direction:column;gap:26px;}
-.about-intro{font-size:1.02rem;line-height:2;color:var(--text2);}
-.about-intro strong{font-weight:800;color:var(--text);}
-.about-intro .hi{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+/* ═══════════════════════════════════════════════
+   CERTIFICATIONS — NEW SECTION
+═══════════════════════════════════════════════ */
+.cert-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));
+  gap:16px;margin-top:clamp(40px,6vw,60px);
+}
+.ccard{
+  background:var(--surf);border:1px solid var(--border);border-radius:22px;
+  padding:clamp(18px,2.5vw,26px);display:flex;gap:16px;align-items:flex-start;
+  transition:all .4s;position:relative;overflow:hidden;
+}
+.ccard::before{content:'';position:absolute;top:0;inset-inline-start:0;width:3px;height:100%;background:var(--cc-g,var(--grad));border-radius:0 3px 3px 0;}
+body[dir="ltr"] .ccard::before{border-radius:3px 0 0 3px;}
+.ccard:hover{transform:translateY(-6px);border-color:var(--border2);box-shadow:var(--shadowSm);}
+.ccard:hover .cico-wrap{transform:scale(1.1) rotate(-5deg);}
 
-/* Info cards */
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.info-card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;
-  transition:all .3s;
+.cico-wrap{
+  width:52px;height:52px;border-radius:16px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.5rem;
+  transition:transform .3s;
 }
-.info-card:hover{border-color:rgba(124,58,237,0.3);background:rgba(124,58,237,0.05);transform:translateY(-2px);}
-.ic-ico{
-  width:36px;height:36px;border-radius:10px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;font-size:0.9rem;
-}
-.ic-lbl{font-size:0.66rem;font-weight:700;letter-spacing:0.5px;color:var(--text3);}
-.ic-val{font-size:0.88rem;font-weight:700;color:var(--text);}
+.ccbody{flex:1;min-width:0;}
+.cctitle{font-size:clamp(.82rem,1.3vw,.94rem);font-weight:800;color:var(--text);line-height:1.35;margin-bottom:6px;}
+.ccissuer{font-size:.72rem;font-weight:600;color:var(--v2);margin-bottom:5px;display:flex;align-items:center;gap:5px;}
+.ccmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.ccpill{padding:3px 10px;border-radius:50px;font-size:.64rem;font-weight:700;border:1px solid var(--border2);color:var(--text3);}
 
-/* Certs */
-.cert-list{display:flex;flex-direction:column;gap:9px;}
-.cert-row{
-  display:flex;align-items:center;gap:12px;padding:12px 16px;
-  border-radius:13px;background:var(--surface);border:1px solid var(--border);
-  transition:all .3s;font-size:0.88rem;color:var(--text2);
-}
-.cert-row:hover{border-color:rgba(6,182,212,0.3);transform:translateX(-6px);}
-.cert-ico-wrap{
-  width:30px;height:30px;border-radius:8px;background:rgba(6,182,212,0.12);
-  display:flex;align-items:center;justify-content:center;font-size:0.78rem;color:var(--c2);flex-shrink:0;
-}
-
-/* ══════ SKILLS — BENTO GRID ══════ */
-.skills-bento{
+/* ═══════════════════════════════════════════════
+   SKILLS
+═══════════════════════════════════════════════ */
+.sbento{
   display:grid;
   grid-template-columns:repeat(6,1fr);
-  gap:14px;
-  margin-top:60px;
+  gap:clamp(10px,1.5vw,14px);margin-top:clamp(40px,6vw,60px);
 }
 .sk{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:22px;padding:28px 16px 22px;
-  display:flex;flex-direction:column;align-items:center;gap:12px;
-  cursor:pointer;position:relative;overflow:hidden;
-  transition:all .4s cubic-bezier(.23,1,.32,1);
+  background:var(--surf);border:1px solid var(--border);border-radius:20px;
+  padding:clamp(18px,2.5vw,28px) clamp(10px,1.5vw,16px) clamp(14px,2vw,22px);
+  display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;
+  position:relative;overflow:hidden;transition:all .4s cubic-bezier(.23,1,.32,1);
 }
-.sk::before{
-  content:'';position:absolute;inset:0;
-  background:var(--sk-grad,var(--grad));
-  opacity:0;transition:opacity .4s;
+.sk::after{content:'';position:absolute;inset:0;background:var(--sk-g,var(--grad));opacity:0;transition:opacity .4s;}
+.sk:hover{transform:translateY(-10px) scale(1.03);border-color:transparent;box-shadow:var(--sk-sh,var(--gv));}
+.sk:hover::after{opacity:.07;}
+.sk:hover .skico{transform:scale(1.2) rotate(-8deg);}
+.skiw{width:clamp(44px,6vw,62px);height:clamp(44px,6vw,62px);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:clamp(1.6rem,2.8vw,2.3rem);position:relative;z-index:1;}
+.skico{transition:transform .3s;display:flex;align-items:center;justify-content:center;}
+.skname{font-size:clamp(.62rem,.9vw,.72rem);font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text2);position:relative;z-index:1;text-align:center;}
+
+.sk-php .skiw{background:rgba(148,148,208,.13);} .sk-php{--sk-sh:0 0 35px rgba(148,148,208,.3);}
+.sk-lar .skiw{background:rgba(255,79,62,.1);}    .sk-lar{--sk-sh:0 0 35px rgba(255,79,62,.25);}
+.sk-rea .skiw{background:rgba(97,218,251,.1);}   .sk-rea{--sk-sh:0 0 35px rgba(97,218,251,.25);}
+.sk-nod .skiw{background:rgba(106,191,105,.1);}  .sk-nod{--sk-sh:0 0 35px rgba(106,191,105,.25);}
+.sk-js  .skiw{background:rgba(250,204,21,.08);}  .sk-js {--sk-sh:0 0 35px rgba(250,204,21,.2);}
+.sk-sql .skiw{background:rgba(91,163,212,.1);}   .sk-sql{--sk-sh:0 0 35px rgba(91,163,212,.3);}
+.sk-boo .skiw{background:rgba(149,97,226,.1);}   .sk-boo{--sk-sh:0 0 35px rgba(149,97,226,.3);}
+.sk-htm .skiw{background:rgba(227,79,38,.1);}    .sk-htm{--sk-sh:0 0 35px rgba(227,79,38,.25);}
+.sk-css .skiw{background:rgba(41,101,241,.1);}   .sk-css{--sk-sh:0 0 35px rgba(41,101,241,.3);}
+.sk-git .skiw{background:rgba(240,81,51,.1);}    .sk-git{--sk-sh:0 0 35px rgba(240,81,51,.25);}
+.sk-fig .skiw{background:rgba(242,78,30,.1);}    .sk-fig{--sk-sh:0 0 35px rgba(242,78,30,.25);}
+.sk-api .skiw{background:rgba(124,58,237,.12);}  .sk-api{--sk-sh:0 0 35px rgba(124,58,237,.3);}
+
+/* ═══════════════════════════════════════════════
+   PROJECTS — SPECTACULAR
+═══════════════════════════════════════════════ */
+/* Top featured card */
+.proj-feat{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  background:var(--surf);border:1px solid var(--border);border-radius:28px;
+  overflow:hidden;margin-top:clamp(40px,6vw,60px);
+  transition:all .45s;min-height:300px;
 }
-.sk:hover{transform:translateY(-12px) scale(1.03);border-color:transparent;box-shadow:var(--sk-shadow,var(--glow-v));}
-.sk:hover::before{opacity:0.08;}
-.sk:hover .sk-ico{transform:scale(1.2) rotate(-8deg);}
-
-.sk-ico-wrap{
-  width:64px;height:64px;border-radius:18px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:2.4rem;position:relative;z-index:1;
-  transition:all .3s;
+.proj-feat:hover{border-color:var(--border2);box-shadow:var(--shadow);}
+.pf-visual{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0f0a1e,#1a0830);
+  display:flex;align-items:center;justify-content:center;min-height:260px;
 }
-.sk-ico{transition:transform .3s;}
-.sk-name{font-size:0.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;
-  color:var(--text2);position:relative;z-index:1;}
+.pf-glow1{position:absolute;width:220px;height:220px;border-radius:50%;background:#f97316;filter:blur(70px);opacity:.3;top:-30px;right:-30px;}
+.pf-glow2{position:absolute;width:180px;height:180px;border-radius:50%;background:#7c3aed;filter:blur(60px);opacity:.3;bottom:-20px;left:-20px;}
+.pf-ico{font-size:clamp(4rem,8vw,6rem);position:relative;z-index:1;filter:drop-shadow(0 0 30px rgba(249,115,22,.7));transition:transform .5s cubic-bezier(.23,1,.32,1);}
+.proj-feat:hover .pf-ico{transform:scale(1.12) rotate(-6deg);}
+.pf-badge{position:absolute;top:16px;right:16px;padding:5px 14px;border-radius:50px;background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);color:#fb923c;font-size:.63rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;backdrop-filter:blur(10px);}
+.pf-body{padding:clamp(24px,3vw,38px);display:flex;flex-direction:column;gap:14px;justify-content:center;}
+.pf-tag{font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--or);margin-bottom:-6px;}
+.pf-title{font-family:'Syne',sans-serif;font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:800;color:var(--text);line-height:1.2;}
+.pf-desc{font-size:clamp(.85rem,1.3vw,.95rem);color:var(--text2);line-height:1.8;}
+.pf-tech{display:flex;flex-wrap:wrap;gap:7px;}
+.tp{padding:4px 12px;border-radius:50px;font-size:.63rem;font-weight:700;border:1px solid;letter-spacing:.5px;transition:all .3s;}
+.pf-link{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:12px;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.25);color:#fb923c;font-size:.82rem;font-weight:700;text-decoration:none;transition:all .3s;width:fit-content;margin-top:4px;}
+.pf-link:hover{background:#fb923c;color:#fff;border-color:#fb923c;box-shadow:0 6px 20px rgba(249,115,22,.35);}
 
-/* Individual skill brand colors */
-.sk-php  .sk-ico-wrap{background:rgba(119,123,180,0.15);}
-.sk-php  {--sk-shadow:0 0 35px rgba(119,123,180,0.3);}
-.sk-lar  .sk-ico-wrap{background:rgba(255,45,32,0.12);}
-.sk-lar  {--sk-shadow:0 0 35px rgba(255,45,32,0.25);}
-.sk-rea  .sk-ico-wrap{background:rgba(97,218,251,0.12);}
-.sk-rea  {--sk-shadow:0 0 35px rgba(97,218,251,0.25);}
-.sk-nod  .sk-ico-wrap{background:rgba(104,160,99,0.12);}
-.sk-nod  {--sk-shadow:0 0 35px rgba(104,160,99,0.25);}
-.sk-js   .sk-ico-wrap{background:rgba(247,223,30,0.1);}
-.sk-js   {--sk-shadow:0 0 35px rgba(247,223,30,0.2);}
-.sk-sql  .sk-ico-wrap{background:rgba(68,121,161,0.15);}
-.sk-sql  {--sk-shadow:0 0 35px rgba(68,121,161,0.3);}
-.sk-boo  .sk-ico-wrap{background:rgba(121,82,179,0.12);}
-.sk-boo  {--sk-shadow:0 0 35px rgba(121,82,179,0.3);}
-.sk-htm  .sk-ico-wrap{background:rgba(227,79,38,0.12);}
-.sk-htm  {--sk-shadow:0 0 35px rgba(227,79,38,0.25);}
-.sk-css  .sk-ico-wrap{background:rgba(21,114,182,0.12);}
-.sk-css  {--sk-shadow:0 0 35px rgba(21,114,182,0.3);}
-.sk-git  .sk-ico-wrap{background:rgba(240,80,50,0.12);}
-.sk-git  {--sk-shadow:0 0 35px rgba(240,80,50,0.25);}
-.sk-fig  .sk-ico-wrap{background:rgba(242,78,30,0.12);}
-.sk-fig  {--sk-shadow:0 0 35px rgba(242,78,30,0.25);}
-.sk-api  .sk-ico-wrap{background:rgba(124,58,237,0.12);}
-.sk-api  {--sk-shadow:0 0 35px rgba(124,58,237,0.3);}
-
-/* ══════ PROJECTS ══════ */
-.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px;}
-
+/* 2 smaller cards */
+.proj-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
 .pcard{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:28px;overflow:hidden;
-  transition:all .45s cubic-bezier(.23,1,.32,1);
-  display:flex;flex-direction:column;position:relative;
+  background:var(--surf);border:1px solid var(--border);border-radius:24px;overflow:hidden;
+  transition:all .45s cubic-bezier(.23,1,.32,1);display:flex;flex-direction:column;position:relative;
 }
-.pcard:hover{transform:translateY(-14px);border-color:var(--border2);box-shadow:var(--shadow);}
-.pcard::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:3px;
-  background:var(--grad);transform:scaleX(0);transition:transform .4s;transform-origin:left;
-}
+.pcard::before{content:'';position:absolute;top:0;inset-inline-start:0;inset-inline-end:0;height:2.5px;background:var(--pc-g,var(--grad));transform:scaleX(0);transition:transform .4s;transform-origin:left;}
 body[dir="ltr"] .pcard::before{transform-origin:left;}
+body[dir="rtl"] .pcard::before{transform-origin:right;}
+.pcard:hover{transform:translateY(-10px);border-color:var(--border2);box-shadow:var(--shadow);}
 .pcard:hover::before{transform:scaleX(1);}
+.pcard:hover .pmico{transform:scale(1.15) rotate(-6deg);}
 
-.p-thumb{
-  height:190px;position:relative;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--bg2);
-}
-.p-glow{
-  position:absolute;width:200px;height:200px;border-radius:50%;
-  filter:blur(60px);opacity:0.25;transition:all .4s;
-}
-.pcard:hover .p-glow{opacity:0.5;transform:scale(1.3);}
-.p-main-ico{
-  font-size:4.5rem;position:relative;z-index:1;
-  transition:all .4s cubic-bezier(.23,1,.32,1);
-  filter:drop-shadow(0 0 20px var(--ico-clr,rgba(124,58,237,0.6)));
-}
-.pcard:hover .p-main-ico{transform:scale(1.15) rotate(-6deg);}
+.pthumb{height:clamp(130px,18vw,180px);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.pglow{position:absolute;width:160px;height:160px;border-radius:50%;filter:blur(55px);opacity:.25;transition:opacity .4s;}
+.pcard:hover .pglow{opacity:.45;}
+.pmico{font-size:clamp(2.8rem,5vw,4rem);position:relative;z-index:1;transition:all .4s cubic-bezier(.23,1,.32,1);}
+.pbadge{position:absolute;top:12px;right:12px;padding:3px 10px;border-radius:50px;font-size:.6rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:var(--surf2);border:1px solid var(--border2);color:var(--text2);backdrop-filter:blur(10px);}
+.pbody{padding:clamp(16px,2vw,22px);flex:1;display:flex;flex-direction:column;gap:9px;}
+.ptitle{font-family:'Syne',sans-serif;font-size:clamp(.95rem,1.6vw,1.1rem);font-weight:800;color:var(--text);}
+.pdesc{font-size:clamp(.8rem,1.2vw,.88rem);color:var(--text2);line-height:1.7;flex:1;}
+.plink{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:11px;background:var(--surf2);border:1px solid var(--border2);color:var(--text2);font-size:.78rem;font-weight:700;text-decoration:none;transition:all .3s;width:fit-content;margin-top:4px;}
+.plink:hover{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(124,58,237,.35);}
 
-.p-badge{
-  position:absolute;top:14px;right:14px;
-  padding:4px 12px;border-radius:50px;
-  font-size:0.62rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;
-  border:1px solid var(--border2);background:var(--surface2);
-  color:var(--text2);backdrop-filter:blur(10px);
-}
-.p-body{padding:22px 24px;flex:1;display:flex;flex-direction:column;gap:10px;}
-.p-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;color:var(--text);}
-.p-desc{font-size:0.86rem;color:var(--text2);line-height:1.7;flex:1;}
-.p-tech{display:flex;flex-wrap:wrap;gap:6px;}
-.tp{padding:3px 10px;border-radius:50px;font-size:0.62rem;font-weight:700;letter-spacing:0.5px;
-  border:1px solid;transition:all .3s;}
-.pcard:hover .tp{background:rgba(124,58,237,0.1);border-color:rgba(124,58,237,0.3);color:var(--v2);}
-.p-link{
-  display:inline-flex;align-items:center;gap:8px;margin-top:8px;
-  padding:10px 20px;border-radius:12px;font-size:0.8rem;font-weight:700;
-  background:var(--surface2);border:1px solid var(--border2);
-  color:var(--text2);text-decoration:none;transition:all .3s;width:fit-content;
-}
-.p-link:hover{background:var(--grad);color:#fff;border-color:transparent;
-  box-shadow:0 6px 20px rgba(124,58,237,0.35);}
-
-/* ══════ CONTACT ══════ */
-.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;align-items:start;margin-top:70px;}
-.contact-tiles{display:flex;flex-direction:column;gap:12px;}
-.ctile{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:20px;padding:18px 20px;display:flex;align-items:center;gap:16px;
-  cursor:pointer;transition:all .35s;text-decoration:none;
-}
-.ctile:hover{transform:translateX(-10px);border-color:rgba(124,58,237,0.3);
-  background:rgba(124,58,237,0.04);box-shadow:0 8px 30px rgba(124,58,237,0.1);}
-body[dir="ltr"] .ctile:hover{transform:translateX(10px);}
-.ctile-ico{
-  width:46px;height:46px;border-radius:14px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
-  background:rgba(124,58,237,0.1);color:var(--v2);transition:all .3s;
-}
-.ctile:hover .ctile-ico{background:var(--grad);color:#fff;}
-.ctile-lbl{font-size:0.66rem;font-weight:700;color:var(--text3);letter-spacing:0.5px;text-transform:uppercase;}
-.ctile-val{font-size:0.9rem;font-weight:700;color:var(--text);}
-.soc-row{display:flex;gap:10px;margin-top:4px;}
-.soc{
-  width:44px;height:44px;border-radius:50%;
-  background:var(--surface);border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;
-  color:var(--text2);font-size:0.95rem;text-decoration:none;transition:all .3s;
-}
-.soc:hover{background:var(--grad);color:#fff;border-color:transparent;transform:translateY(-5px);box-shadow:0 8px 24px rgba(124,58,237,0.4);}
+/* ═══════════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════════ */
+.cg{display:grid;grid-template-columns:1fr 1.45fr;gap:clamp(30px,5vw,55px);align-items:start;margin-top:clamp(40px,6vw,70px);}
+.ctiles{display:flex;flex-direction:column;gap:11px;}
+.ctile{background:var(--surf);border:1px solid var(--border);border-radius:18px;padding:clamp(14px,2vw,18px) clamp(16px,2vw,20px);display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .35s;text-decoration:none;}
+.ctile:hover{border-color:rgba(124,58,237,.3);background:rgba(124,58,237,.04);box-shadow:var(--shadowSm);}
+body[dir="rtl"] .ctile:hover{transform:translateX(-8px);}
+body[dir="ltr"] .ctile:hover{transform:translateX(8px);}
+.ctile:hover .ctilo{background:var(--grad);color:#fff;}
+.ctilo{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(124,58,237,.1);color:var(--v2);font-size:1rem;transition:all .3s;}
+.ctlbl{font-size:.62rem;font-weight:700;color:var(--text3);letter-spacing:.5px;text-transform:uppercase;}
+.ctval{font-size:.88rem;font-weight:700;color:var(--text);}
+.srow{display:flex;gap:9px;margin-top:4px;flex-wrap:wrap;}
+.soc{width:42px;height:42px;border-radius:50%;background:var(--surf);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:.9rem;text-decoration:none;transition:all .3s;}
+.soc:hover{background:var(--grad);color:#fff;border-color:transparent;transform:translateY(-4px);box-shadow:0 8px 22px rgba(124,58,237,.4);}
 
 /* Form */
-.cform{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:28px;padding:38px;
-}
-.cform-title{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--text);margin-bottom:26px;}
-.fg{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.cform{background:var(--surf);border:1px solid var(--border);border-radius:26px;padding:clamp(22px,3.5vw,38px);}
+.cform-t{font-family:'Syne',sans-serif;font-size:clamp(1.1rem,2vw,1.35rem);font-weight:800;color:var(--text);margin-bottom:clamp(18px,2.5vw,26px);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
 .fg:last-of-type{margin-bottom:0;}
-.fl{font-size:0.68rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text3);}
-.fi{
-  background:var(--bg);border:1.5px solid var(--border);
-  border-radius:13px;padding:13px 16px;
-  font-family:'Cairo','Outfit',sans-serif;font-size:0.92rem;color:var(--text);
-  outline:none;transition:all .3s;width:100%;
-}
-.fi:focus{border-color:var(--v2);box-shadow:0 0 0 3px rgba(124,58,237,0.12);}
-textarea.fi{resize:none;height:110px;}
-.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.fsubmit{
-  width:100%;padding:15px;border-radius:13px;border:none;cursor:pointer;
-  background:var(--grad);color:#fff;
-  font-family:'Cairo','Outfit',sans-serif;font-weight:700;font-size:0.95rem;
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  transition:all .4s;margin-top:6px;
-  box-shadow:0 4px 20px rgba(124,58,237,0.4);
-}
-.fsubmit:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,58,237,0.55);}
+.fl{font-size:.65rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);}
+.fi{background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:12px 15px;font-family:'Cairo','Outfit',sans-serif;font-size:.9rem;color:var(--text);outline:none;transition:all .3s;width:100%;}
+.fi:focus{border-color:var(--v2);box-shadow:0 0 0 3px rgba(124,58,237,.1);}
+textarea.fi{resize:none;height:100px;}
+.fsub{width:100%;padding:14px;border-radius:12px;border:none;cursor:pointer;background:var(--grad);color:#fff;font-family:'Cairo','Outfit',sans-serif;font-weight:700;font-size:.92rem;display:flex;align-items:center;justify-content:center;gap:9px;transition:all .4s;margin-top:4px;box-shadow:0 4px 18px rgba(124,58,237,.4);}
+.fsub:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.55);}
 
-/* ══════ FOOTER ══════ */
-footer{
-  background:var(--bg);border-top:1px solid var(--border);
-  padding:40px 7%;text-align:center;position:relative;z-index:2;
-}
-.f-logo{
-  font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  margin-bottom:18px;display:block;
-}
-.f-copy{font-size:0.78rem;color:var(--text3);font-weight:600;letter-spacing:0.5px;}
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer{background:var(--bg);border-top:1px solid var(--border);padding:clamp(28px,5vw,42px) clamp(16px,7%,100px);text-align:center;position:relative;z-index:2;}
+.flogo{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.4rem);font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:16px;}
+.fcopy{font-size:.75rem;color:var(--text3);font-weight:600;letter-spacing:.5px;}
 
-/* ══════ TOAST ══════ */
-.toast-el{
-  position:fixed;bottom:28px;right:28px;z-index:9999;
-  background:var(--surface2);border:1px solid var(--border2);
-  border-radius:16px;padding:14px 20px;
-  display:flex;align-items:center;gap:10px;
-  box-shadow:var(--shadow);font-size:0.88rem;font-weight:600;color:var(--text);
-  transform:translateY(90px);opacity:0;pointer-events:none;
-  transition:all .4s cubic-bezier(.23,1,.32,1);
-  backdrop-filter:blur(20px);
-}
-.toast-el.show{transform:translateY(0);opacity:1;pointer-events:auto;}
-.toast-el i{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+/* ═══════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════ */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--surf2);border:1px solid var(--border2);border-radius:14px;padding:13px 18px;display:flex;align-items:center;gap:9px;box-shadow:var(--shadow);font-size:.86rem;font-weight:600;color:var(--text);transform:translateY(90px);opacity:0;pointer-events:none;transition:all .4s cubic-bezier(.23,1,.32,1);backdrop-filter:blur(20px);max-width:280px;}
+.toast.show{transform:translateY(0);opacity:1;pointer-events:auto;}
+.toast i{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:1rem;flex-shrink:0;}
 
-/* ══════ RESPONSIVE ══════ */
-@media(max-width:1100px){
-  .skills-bento{grid-template-columns:repeat(4,1fr);}
-  .proj-grid{grid-template-columns:1fr 1fr;}
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media(max-width:1060px){
+  .sbento{grid-template-columns:repeat(4,1fr);}
+  .proj-feat{grid-template-columns:1fr;}
+  .pf-visual{min-height:200px;}
 }
-@media(max-width:900px){
-  .hero{grid-template-columns:1fr;text-align:center;padding:100px 6% 60px;}
-  .hero-left{align-items:center;}
-  .h-desc{max-width:100%;}
-  .h-stats{justify-content:center;}
-  .hero-right{order:-1;}
-  .h-frame{width:260px;height:330px;}
-  .fb-avail{left:auto;right:-10px;bottom:-10px;}
-  .fb-exp{top:-10px;right:-10px;}
-  .about-grid{grid-template-columns:1fr;}
-  .about-img-wrap{max-width:300px;margin:0 auto;}
-  .contact-grid{grid-template-columns:1fr;}
-  .nav-links{display:none;}
-  .hburg{display:flex;}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;text-align:center;}
+  .hl{align-items:center;}
+  .hdesc,.ss{max-width:100%;}
+  .hstats{justify-content:center;}
+  .hr{order:-1;}
+  .hframe{width:min(240px,60vw);height:min(310px,77vw);}
+  .fb1{left:auto;right:min(-10px,-2vw);bottom:min(-12px,-3vw);}
+  .fb2{top:min(-10px,-2vw);right:min(-14px,-3vw);}
+  .ag{grid-template-columns:1fr;}
+  .aiw{max-width:min(280px,75vw);margin:0 auto;}
+  .cg{grid-template-columns:1fr;}
+  .proj-row{grid-template-columns:1fr;}
+  .nl{display:none;}
+  .hb{display:flex;}
+  .igrid{grid-template-columns:1fr;}
 }
-@media(max-width:640px){
-  section{padding:80px 5%;}
-  .hero{padding:90px 5% 50px;}
-  .skills-bento{grid-template-columns:repeat(3,1fr);}
-  .proj-grid{grid-template-columns:1fr;}
-  .info-grid{grid-template-columns:1fr;}
-  .fr{grid-template-columns:1fr;}
-  .cform{padding:22px;}
-  .h-name{font-size:3.4rem;}
+@media(max-width:600px){
+  .sbento{grid-template-columns:repeat(3,1fr);}
+  .frow{grid-template-columns:1fr;}
+  .cert-grid{grid-template-columns:1fr;}
+  .hstats{gap:16px;}
+  .cta{justify-content:center;}
+  .cform{padding:18px;}
+  .proj-feat .pf-body{padding:20px;}
+}
+@media(max-width:380px){
+  .sbento{grid-template-columns:repeat(3,1fr);}
+  .hname{font-size:2.6rem;}
 }
 </style>
 </head>
@@ -575,333 +471,410 @@ footer{
 <div class="cur" id="C"></div>
 <div class="cur-r" id="CR"></div>
 
-<!-- Background -->
+<!-- BG -->
 <div class="orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
-<div class="grid-overlay"></div>
+<div class="grid-bg"></div>
 
 <!-- Toast -->
-<div class="toast-el" id="toast"><i class="fas fa-sparkles"></i><span id="tmsg"></span></div>
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="tmsg"></span></div>
 
-<!-- NAV -->
+<!-- ══ NAV ══ -->
 <nav id="nav">
   <a class="logo" href="#hero">MH.</a>
-  <ul class="nav-links">
+  <ul class="nl">
     <li><a href="#hero" class="active" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
     <li><a href="#about" data-ar="عني" data-en="About">عني</a></li>
+    <li><a href="#certs" data-ar="الشهادات" data-en="Certs">الشهادات</a></li>
     <li><a href="#skills" data-ar="المهارات" data-en="Skills">المهارات</a></li>
     <li><a href="#projects" data-ar="المشاريع" data-en="Projects">المشاريع</a></li>
     <li><a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a></li>
   </ul>
-  <div class="nav-controls">
-    <button class="nbtn" id="langBtn" onclick="toggleLang()"><i class="fas fa-globe"></i><span id="lbtxt">EN</span></button>
-    <button class="nbtn" id="themeBtn" onclick="toggleTheme()"><i class="fas fa-circle-half-stroke"></i><span id="tbtxt" data-ar="فاتح" data-en="Light">فاتح</span></button>
-    <div class="hburg" onclick="toggleMob()"><span></span><span></span><span></span></div>
+  <div class="nc">
+    <button class="nb" onclick="toggleLang()"><i class="fas fa-globe"></i><span id="lbtxt">EN</span></button>
+    <button class="nb" onclick="toggleTheme()"><i class="fas fa-circle-half-stroke"></i><span id="tbtxt" data-ar="فاتح" data-en="Light">فاتح</span></button>
+    <div class="hb" onclick="toggleMob()"><span></span><span></span><span></span></div>
   </div>
 </nav>
-<div class="mob-menu" id="mobMenu">
-  <a href="#hero" onclick="toggleMob()" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
-  <a href="#about" onclick="toggleMob()" data-ar="عني" data-en="About">عني</a>
-  <a href="#skills" onclick="toggleMob()" data-ar="المهارات" data-en="Skills">المهارات</a>
-  <a href="#projects" onclick="toggleMob()" data-ar="المشاريع" data-en="Projects">المشاريع</a>
-  <a href="#contact" onclick="toggleMob()" data-ar="تواصل" data-en="Contact">تواصل</a>
+<div class="mob" id="mob">
+  <a href="#hero"     onclick="closeMob()" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+  <a href="#about"    onclick="closeMob()" data-ar="عني" data-en="About">عني</a>
+  <a href="#certs"    onclick="closeMob()" data-ar="الشهادات" data-en="Certifications">الشهادات</a>
+  <a href="#skills"   onclick="closeMob()" data-ar="المهارات" data-en="Skills">المهارات</a>
+  <a href="#projects" onclick="closeMob()" data-ar="المشاريع" data-en="Projects">المشاريع</a>
+  <a href="#contact"  onclick="closeMob()" data-ar="تواصل" data-en="Contact">تواصل</a>
 </div>
 
-<!-- ══ HERO ══ -->
+<!-- ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ -->
 <section class="hero" id="hero">
-  <div class="hero-left" data-aos="fade-right" data-aos-duration="900">
-    <div class="h-pill">
-      <div class="h-pill-dot"><i class="fas fa-crown" style="font-size:.65rem;"></i></div>
-      <span class="h-pill-txt" data-ar="مطوّر ويب محترف" data-en="Professional Web Developer">مطوّر ويب محترف</span>
+  <div class="hl" data-aos="fade-right" data-aos-duration="850">
+    <div class="pill">
+      <div class="pill-d"><i class="fas fa-crown" style="font-size:.6rem;"></i></div>
+      <span class="pill-t" data-ar="مطوّر ويب محترف" data-en="Professional Web Developer">مطوّر ويب محترف</span>
     </div>
 
-    <h1 class="h-name">
-      <span class="line1" data-ar="محمد" data-en="Mohamed">محمد</span>
-      <span class="line2" data-ar="حسام" data-en="Hossam">حسام</span>
+    <h1 class="hname">
+      <span class="l1" data-ar="محمد" data-en="Mohamed">محمد</span>
+      <span class="l2" data-ar="حسام" data-en="Hossam">حسام</span>
     </h1>
 
-    <div class="h-typed-wrap">
+    <div class="typed-w">
       <div class="t-bar"></div>
-      <div class="h-typed" id="htyped"></div>
+      <div class="typed" id="typed"></div>
     </div>
 
-    <p class="h-desc" data-ar="طالب في مدرسة WE للتكنولوجيا التطبيقية — أحوّل الأفكار إلى تجارب ويب لا تُنسى باستخدام أحدث التقنيات والأدوات الحديثة." data-en="Student at WE ICT Applied Technology School — turning ideas into unforgettable web experiences using the latest technologies and modern tools.">
-      طالب في مدرسة WE للتكنولوجيا التطبيقية — أحوّل الأفكار إلى تجارب ويب لا تُنسى باستخدام أحدث التقنيات والأدوات الحديثة.
+    <p class="hdesc"
+      data-ar="طالب في مدرسة WE للتكنولوجيا التطبيقية — أحوّل الأفكار إلى تجارب رقمية لا تُنسى باستخدام أحدث التقنيات."
+      data-en="Student at WE ICT School — turning ideas into unforgettable digital experiences with cutting-edge technology.">
+      طالب في مدرسة WE للتكنولوجيا التطبيقية — أحوّل الأفكار إلى تجارب رقمية لا تُنسى باستخدام أحدث التقنيات.
     </p>
 
-    <div class="cta-row">
-      <a href="#projects" class="btn-vio"><i class="fas fa-rocket"></i><span data-ar="مشاريعي" data-en="My Projects">مشاريعي</span></a>
-      <a href="#contact" class="btn-ghost"><i class="fas fa-paper-plane"></i><span data-ar="تواصل معي" data-en="Contact Me">تواصل معي</span></a>
+    <div class="cta">
+      <a href="#projects" class="bv"><i class="fas fa-rocket"></i><span data-ar="مشاريعي" data-en="My Projects">مشاريعي</span></a>
+      <a href="#contact"  class="bg"><i class="fas fa-paper-plane"></i><span data-ar="تواصل معي" data-en="Contact Me">تواصل معي</span></a>
     </div>
 
-    <div class="h-stats">
-      <div class="h-stat"><div class="h-snum">20+</div><div class="h-slbl" data-ar="مشروع" data-en="Projects">مشروع</div></div>
-      <div class="h-stat"><div class="h-snum">100+</div><div class="h-slbl" data-ar="تمرين" data-en="Exercises">تمرين</div></div>
-      <div class="h-stat"><div class="h-snum">10+</div><div class="h-slbl" data-ar="فريق" data-en="Team">فريق</div></div>
-      <div class="h-stat"><div class="h-snum">4+</div><div class="h-slbl" data-ar="شهادة" data-en="Certs">شهادة</div></div>
+    <div class="hstats">
+      <div><div class="hsnum">20+</div><div class="hslbl" data-ar="مشروع" data-en="Projects">مشروع</div></div>
+      <div><div class="hsnum">100+</div><div class="hslbl" data-ar="تمرين" data-en="Exercises">تمرين</div></div>
+      <div><div class="hsnum">10+</div><div class="hslbl" data-ar="جماعي" data-en="Team">جماعي</div></div>
+      <div><div class="hsnum">6+</div><div class="hslbl" data-ar="شهادة" data-en="Certs">شهادة</div></div>
     </div>
   </div>
 
-  <div class="hero-right" data-aos="fade-left" data-aos-duration="900" data-aos-delay="150">
-    <div class="h-frame">
-      <div class="h-ring"></div>
-      <div class="h-ring-mask"></div>
-      <div class="h-photo">
-        <img src="./a.jpeg" alt="Mohamed">
-        <!-- <div class="h-photo-ph">
-          <i class="fas fa-user-astronaut"></i>
-          <p data-ar="ضع صورتك هنا" data-en="Add your photo here">ضع صورتك هنا</p>
-        </div> -->
+  <div class="hr" data-aos="fade-left" data-aos-duration="850" data-aos-delay="150">
+    <div class="hframe">
+      <div class="hring"></div>
+      <div class="hmask"></div>
+      <div class="hphoto">
+              <img src="./a.jpeg" alt="Mohamed Hossam"> 
+              <!-- وامسح div.hph  --> 
       </div>
-      <div class="fbadge fb-avail">
-        <div class="av-dot"></div>
-        <span class="av-txt" data-ar="متاح للعمل" data-en="Available for work">متاح للعمل</span>
+      <div class="fb fb1">
+        <div class="avd"></div>
+        <span class="avt" data-ar="متاح للعمل" data-en="Available">متاح للعمل</span>
       </div>
-      <div class="fbadge fb-exp">
-        <div class="fb-num">WE</div>
-        <div class="fb-lbl">ICT School</div>
+      <div class="fb fb2">
+        <div class="fbnum">WE</div>
+        <div class="fblbl">ICT School</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ══ ABOUT ══ -->
-<section id="about" class="alt-bg">
+<!-- ══════════════════════════════════════════
+   ABOUT
+══════════════════════════════════════════ -->
+<section id="about" class="alt">
   <div data-aos="fade-up">
-    <div class="sh"><div class="sh-line"></div><span data-ar="من أنا" data-en="Who I Am">من أنا</span><div class="sh-line"></div></div>
+    <div class="sh"><div class="sh-l"></div><span data-ar="من أنا" data-en="Who I Am">من أنا</span><div class="sh-l"></div></div>
     <h2 class="st"><span data-ar="تعرّف" data-en="Get to">تعرّف</span> <span data-ar="عليّ" data-en="Know Me">عليّ</span></h2>
     <p class="ss" data-ar="رحلتي في عالم البرمجة والتطوير" data-en="My journey in programming and development">رحلتي في عالم البرمجة والتطوير</p>
   </div>
 
-  <div class="about-grid">
-    <div class="about-img-wrap" data-aos="fade-right" data-aos-delay="100">
-      <div class="about-img-box">
-        <!-- ضع صورتك هنا أيضاً -->
-         <img src="./WhatsApp Image 2025-08-06 at 3.43.44 PM.jpeg" alt="">
-        <!-- <div class="about-img-ph"><i class="fas fa-code"></i></div> -->
+  <div class="ag">
+    <div class="aiw" data-aos="fade-right" data-aos-delay="100">
+      <div class="aib">
+        <img src="./WhatsApp Image 2025-08-06 at 3.43.44 PM.jpeg" alt="About">
       </div>
-      <div class="about-deco">
-        <div class="ad-num">2025</div>
-        <div class="ad-lbl" data-ar="التخرج" data-en="Grad Year">التخرج</div>
+      <div class="adeco">
+        <div class="adnum">2025</div>
+        <div class="adlbl" data-ar="التخرج" data-en="Grad Year">التخرج</div>
       </div>
     </div>
 
-    <div class="about-content" data-aos="fade-left" data-aos-delay="200">
-      <p class="about-intro"
-        data-ar="مرحباً! أنا <strong class='hi'>محمد حسام</strong> — طالب في مدرسة <strong>WE ICT للتكنولوجيا التطبيقية</strong>. أؤمن بأن البرمجة <strong>فن وإبداع</strong>، وأعمل يومياً على تطوير مهاراتي في Laravel وReact لبناء تجارب ويب استثنائية."
-        data-en="Hello! I'm <strong class='hi'>Mohamed Hossam</strong> — a student at <strong>WE ICT Applied Technology School</strong>. I believe programming is <strong>art and creativity</strong>, and I work daily to sharpen my Laravel & React skills to craft exceptional web experiences.">
-        مرحباً! أنا <strong class="hi">محمد حسام</strong> — طالب في مدرسة <strong>WE ICT للتكنولوجيا التطبيقية</strong>. أؤمن بأن البرمجة <strong>فن وإبداع</strong>، وأعمل يومياً على تطوير مهاراتي في Laravel وReact لبناء تجارب ويب استثنائية.
+    <div class="ac" data-aos="fade-left" data-aos-delay="180">
+      <p class="ai"
+        data-ar="مرحباً! أنا <strong class='hi'>محمد حسام</strong> — طالب في مدرسة <strong>WE ICT للتكنولوجيا التطبيقية</strong>. أعتقد أن البرمجة <strong>فن خالص</strong>، وأعمل يومياً على صقل مهاراتي في Laravel وReact لأبني تجارب ويب استثنائية تترك أثراً حقيقياً."
+        data-en="Hello! I'm <strong class='hi'>Mohamed Hossam</strong> — a student at <strong>WE ICT Applied Technology School</strong>. I believe programming is <strong>pure art</strong>, and I work daily to sharpen my Laravel & React skills to build exceptional web experiences that leave a real mark.">
+        مرحباً! أنا <strong class="hi">محمد حسام</strong> — طالب في مدرسة <strong>WE ICT للتكنولوجيا التطبيقية</strong>. أعتقد أن البرمجة <strong>فن خالص</strong>، وأعمل يومياً على صقل مهاراتي في Laravel وReact لأبني تجارب ويب استثنائية تترك أثراً حقيقياً.
       </p>
 
-      <div class="info-grid">
-        <div class="info-card">
-          <div class="ic-ico" style="background:rgba(124,58,237,0.12);"><i class="fas fa-graduation-cap" style="color:#a855f7;"></i></div>
-          <div><div class="ic-lbl" data-ar="المدرسة" data-en="School">المدرسة</div><div class="ic-val">WE ICT School</div></div>
+      <div class="igrid">
+        <div class="icard">
+          <div class="iico" style="background:rgba(124,58,237,.12);"><i class="fas fa-graduation-cap" style="color:#a78bfa;"></i></div>
+          <div><div class="ilbl" data-ar="المدرسة" data-en="School">المدرسة</div><div class="ival">WE ICT School</div></div>
         </div>
-        <div class="info-card">
-          <div class="ic-ico" style="background:rgba(236,72,153,0.12);"><i class="fas fa-map-marker-alt" style="color:#ec4899;"></i></div>
-          <div><div class="ic-lbl" data-ar="الموقع" data-en="Location">الموقع</div><div class="ic-val" data-ar="أسيوط، مصر 🇪🇬" data-en="Assiut, Egypt 🇪🇬">أسيوط، مصر 🇪🇬</div></div>
+        <div class="icard">
+          <div class="iico" style="background:rgba(244,114,182,.12);"><i class="fas fa-location-dot" style="color:#f472b6;"></i></div>
+          <div><div class="ilbl" data-ar="الموقع" data-en="Location">الموقع</div><div class="ival" data-ar="أسيوط، مصر 🇪🇬" data-en="Assiut, Egypt 🇪🇬">أسيوط، مصر 🇪🇬</div></div>
         </div>
-        <div class="info-card">
-          <div class="ic-ico" style="background:rgba(6,182,212,0.12);"><i class="fas fa-trophy" style="color:#22d3ee;"></i></div>
-          <div><div class="ic-lbl" data-ar="التقدير" data-en="Grade">التقدير</div><div class="ic-val" data-ar="جيد جداً ✨" data-en="Very Good ✨">جيد جداً ✨</div></div>
+        <div class="icard">
+          <div class="iico" style="background:rgba(6,182,212,.12);"><i class="fas fa-trophy" style="color:#67e8f9;"></i></div>
+          <div><div class="ilbl" data-ar="التقدير" data-en="Grade">التقدير</div><div class="ival" data-ar="جيد جداً ✨" data-en="Very Good ✨">جيد جداً ✨</div></div>
         </div>
-        <div class="info-card">
-          <div class="ic-ico" style="background:rgba(34,197,94,0.12);"><i class="fas fa-calendar-check" style="color:#22c55e;"></i></div>
-          <div><div class="ic-lbl" data-ar="التخرج" data-en="Graduation">التخرج</div><div class="ic-val">2025</div></div>
-        </div>
-      </div>
-
-      <div class="cert-list">
-        <div class="ic-lbl" style="padding:0 4px;" data-ar="الشهادات المعتمدة 🎖️" data-en="Certified Credentials 🎖️">الشهادات المعتمدة 🎖️</div>
-        <div class="cert-row">
-          <div class="cert-ico-wrap"><i class="fab fa-html5" style="color:#E34F26;"></i></div>
-          <span>HTML &amp; CSS — ITI</span>
-        </div>
-        <div class="cert-row">
-          <div class="cert-ico-wrap"><i class="fas fa-robot" style="color:#22d3ee;"></i></div>
-          <span>Robotics &amp; AI</span>
-        </div>
-        <div class="cert-row">
-          <div class="cert-ico-wrap"><i class="fas fa-brain" style="color:#a855f7;"></i></div>
-          <span>MBTI Workshop</span>
+        <div class="icard">
+          <div class="iico" style="background:rgba(74,222,128,.12);"><i class="fas fa-calendar-check" style="color:#4ade80;"></i></div>
+          <div><div class="ilbl" data-ar="التخرج" data-en="Graduation">التخرج</div><div class="ival">2025</div></div>
         </div>
       </div>
 
-      <a href="#contact" class="btn-vio" style="width:fit-content;" data-ar="تواصل معي الآن ↗" data-en="Get in touch ↗">تواصل معي الآن ↗</a>
+      <a href="#certs" class="bv" style="width:fit-content;">
+        <i class="fas fa-medal"></i>
+        <span data-ar="شاهد شهاداتي" data-en="View My Certifications">شاهد شهاداتي</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ══ SKILLS ══ -->
-<section id="skills">
+<!-- ══════════════════════════════════════════
+   CERTIFICATIONS
+══════════════════════════════════════════ -->
+<section id="certs">
   <div data-aos="fade-up" style="text-align:center;">
-    <div class="sh" style="justify-content:center;"><div class="sh-line"></div><span data-ar="الأدوات" data-en="Tech Stack">الأدوات</span><div class="sh-line"></div></div>
+    <div class="sh" style="justify-content:center;"><div class="sh-l"></div><span data-ar="إنجازاتي" data-en="Achievements">إنجازاتي</span><div class="sh-l"></div></div>
+    <h2 class="st" style="text-align:center;"><span data-ar="الشهادات" data-en="Certifications">الشهادات</span></h2>
+    <p class="ss" style="text-align:center;margin:0 auto;" data-ar="شهادات ودورات معتمدة أكملتها بنجاح" data-en="Certified credentials and courses I've completed">شهادات ودورات معتمدة أكملتها بنجاح</p>
+  </div>
+
+  <div class="cert-grid">
+
+    <!-- Cert 1: Robotics Google DSC -->
+    <div class="ccard" style="--cc-g:linear-gradient(180deg,#4ade80,#06b6d4);" data-aos="fade-up" data-aos-delay="0">
+      <div class="cico-wrap" style="background:rgba(74,222,128,.12);">
+        <i class="fab fa-google" style="color:#4ade80;font-size:1.5rem;"></i>
+      </div>
+      <div class="ccbody">
+        <div class="cctitle" data-ar="ورشة الروبوتيكس والأنظمة الذكية المستقلة" data-en="Robotics & Autonomous Intelligent Systems Workshop">ورشة الروبوتيكس والأنظمة الذكية المستقلة</div>
+        <div class="ccissuer"><i class="fas fa-building" style="font-size:.65rem;"></i><span data-ar="Google Developer Student Clubs — Shagra University" data-en="Google Developer Student Clubs — Shagra University">Google Developer Student Clubs — Shagra University</span></div>
+        <div class="ccmeta">
+          <span class="ccpill"><i class="fas fa-calendar" style="font-size:.55rem;margin-inline-end:4px;"></i>25/06/2024</span>
+          <span class="ccpill" style="color:#4ade80;border-color:rgba(74,222,128,.25);">Robotics · AI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cert 2: MCIT Digital Egypt Cubs -->
+    <div class="ccard" style="--cc-g:linear-gradient(180deg,#a78bfa,#7c3aed);" data-aos="fade-up" data-aos-delay="60">
+      <div class="cico-wrap" style="background:rgba(167,139,250,.12);">
+        <i class="fas fa-flag" style="color:#a78bfa;font-size:1.4rem;"></i>
+      </div>
+      <div class="ccbody">
+        <div class="cctitle" data-ar="مبادرة Digital Egypt Cubs — المستوى الأول (Nanodegree)" data-en="Digital Egypt Cubs Initiative — Level One (Nanodegree)">مبادرة Digital Egypt Cubs — المستوى الأول (Nanodegree)</div>
+        <div class="ccissuer"><i class="fas fa-building" style="font-size:.65rem;"></i><span data-ar="وزارة الاتصالات MCIT — بإدارة Udacity" data-en="Ministry of Communications MCIT — managed by Udacity">وزارة الاتصالات MCIT — بإدارة Udacity</span></div>
+        <div class="ccmeta">
+          <span class="ccpill"><i class="fas fa-calendar" style="font-size:.55rem;margin-inline-end:4px;"></i>October 2025</span>
+          <span class="ccpill" style="color:#a78bfa;border-color:rgba(167,139,250,.25);">Digital Skills · Tech</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cert 3: Digitopia AI Competition -->
+    <div class="ccard" style="--cc-g:linear-gradient(180deg,#fb923c,#f472b6);" data-aos="fade-up" data-aos-delay="120">
+      <div class="cico-wrap" style="background:rgba(251,146,60,.12);">
+        <i class="fas fa-trophy" style="color:#fb923c;font-size:1.4rem;"></i>
+      </div>
+      <div class="ccbody">
+        <div class="cctitle" data-ar="مسابقة Digitopia — مسار الذكاء الاصطناعي والبرمجة" data-en="Digitopia Competition — AI & Programming Track">مسابقة Digitopia — مسار الذكاء الاصطناعي والبرمجة</div>
+        <div class="ccissuer"><i class="fas fa-building" style="font-size:.65rem;"></i><span data-ar="وزارة الاتصالات وتكنولوجيا المعلومات MCIT" data-en="Ministry of Communications and IT (MCIT)">وزارة الاتصالات وتكنولوجيا المعلومات MCIT</span></div>
+        <div class="ccmeta">
+          <span class="ccpill" style="color:#fb923c;border-color:rgba(251,146,60,.25);">🏆 المرحلة الثانية</span>
+          <span class="ccpill">AI · Programming</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cert 4: MBTI -->
+    <div class="ccard" style="--cc-g:linear-gradient(180deg,#67e8f9,#06b6d4);" data-aos="fade-up" data-aos-delay="0">
+      <div class="cico-wrap" style="background:rgba(103,232,249,.12);">
+        <i class="fas fa-brain" style="color:#67e8f9;font-size:1.4rem;"></i>
+      </div>
+      <div class="ccbody">
+        <div class="cctitle" data-ar="ورشة أنماط شخصية MBTI" data-en="MBTI Personality Types Workshop">ورشة أنماط شخصية MBTI</div>
+        <div class="ccissuer"><i class="fas fa-building" style="font-size:.65rem;"></i><span data-ar="منصة Invest Your Time" data-en="Invest Your Time Platform">منصة Invest Your Time</span></div>
+        <div class="ccmeta">
+          <span class="ccpill"><i class="fas fa-calendar" style="font-size:.55rem;margin-inline-end:4px;"></i>June 2024</span>
+          <span class="ccpill"><i class="fas fa-clock" style="font-size:.55rem;margin-inline-end:4px;"></i>3 Hours</span>
+          <span class="ccpill" style="color:#67e8f9;border-color:rgba(103,232,249,.25);">Self-Development</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cert 5: Time Management -->
+    <div class="ccard" style="--cc-g:linear-gradient(180deg,#facc15,#fb923c);" data-aos="fade-up" data-aos-delay="60">
+      <div class="cico-wrap" style="background:rgba(250,204,21,.1);">
+        <i class="fas fa-clock-rotate-left" style="color:#facc15;font-size:1.4rem;"></i>
+      </div>
+      <div class="ccbody">
+        <div class="cctitle" data-ar="ورشة إدارة الوقت وتحديد الأولويات" data-en="Time Management & Prioritization Workshop">ورشة إدارة الوقت وتحديد الأولويات</div>
+        <div class="ccissuer"><i class="fas fa-building" style="font-size:.65rem;"></i><span data-ar="منصة Invest Your Time" data-en="Invest Your Time Platform">منصة Invest Your Time</span></div>
+        <div class="ccmeta">
+          <span class="ccpill"><i class="fas fa-calendar" style="font-size:.55rem;margin-inline-end:4px;"></i>July 2024</span>
+          <span class="ccpill"><i class="fas fa-clock" style="font-size:.55rem;margin-inline-end:4px;"></i>2 Hours</span>
+          <span class="ccpill" style="color:#facc15;border-color:rgba(250,204,21,.25);">Productivity</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cert 6: Generative AI Google Gemini -->
+    <div class="ccard" style="--cc-g:linear-gradient(180deg,#f472b6,#a78bfa);" data-aos="fade-up" data-aos-delay="120">
+      <div class="cico-wrap" style="background:rgba(244,114,182,.12);">
+        <i class="fas fa-microchip" style="color:#f472b6;font-size:1.4rem;"></i>
+      </div>
+      <div class="ccbody">
+        <div class="cctitle" data-ar="مقدمة في الذكاء الاصطناعي التوليدي باستخدام Google Gemini" data-en="Introduction to Generative AI using Google Gemini">مقدمة في الذكاء الاصطناعي التوليدي باستخدام Google Gemini</div>
+        <div class="ccissuer"><i class="fas fa-building" style="font-size:.65rem;"></i><span data-ar="منصة Invest Your Time" data-en="Invest Your Time Platform">منصة Invest Your Time</span></div>
+        <div class="ccmeta">
+          <span class="ccpill"><i class="fas fa-calendar" style="font-size:.55rem;margin-inline-end:4px;"></i>June 2024</span>
+          <span class="ccpill"><i class="fas fa-clock" style="font-size:.55rem;margin-inline-end:4px;"></i>2 Hours</span>
+          <span class="ccpill" style="color:#f472b6;border-color:rgba(244,114,182,.25);">Generative AI</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+   SKILLS
+══════════════════════════════════════════ -->
+<section id="skills" class="alt">
+  <div data-aos="fade-up" style="text-align:center;">
+    <div class="sh" style="justify-content:center;"><div class="sh-l"></div><span data-ar="الأدوات" data-en="Tech Stack">الأدوات</span><div class="sh-l"></div></div>
     <h2 class="st" style="text-align:center;"><span data-ar="مهاراتي" data-en="My Skills">مهاراتي</span></h2>
     <p class="ss" style="text-align:center;margin:0 auto;" data-ar="التقنيات التي أتقنها وأستخدمها يومياً" data-en="Technologies I master and use daily">التقنيات التي أتقنها وأستخدمها يومياً</p>
   </div>
 
-  <div class="skills-bento">
-    <div class="sk sk-php" data-aos="zoom-in" data-aos-delay="0">
-      <div class="sk-ico-wrap"><span class="sk-ico"><i class="fab fa-php" style="color:#9494D0;font-size:2.4rem;"></i></span></div>
-      <div class="sk-name">PHP</div>
-    </div>
-    <div class="sk sk-lar" data-aos="zoom-in" data-aos-delay="40">
-      <div class="sk-ico-wrap"><span class="sk-ico"><i class="fab fa-laravel" style="color:#FF4F3E;font-size:2.4rem;"></i></span></div>
-      <div class="sk-name">Laravel</div>
-    </div>
-    <div class="sk sk-rea" data-aos="zoom-in" data-aos-delay="80">
-      <div class="sk-ico-wrap"><span class="sk-ico"><i class="fab fa-react" style="color:#61DAFB;font-size:2.4rem;"></i></span></div>
-      <div class="sk-name">React</div>
-    </div>
-    <div class="sk sk-nod" data-aos="zoom-in" data-aos-delay="120">
-      <div class="sk-ico-wrap"><span class="sk-ico"><i class="fab fa-node-js" style="color:#6ABF69;font-size:2.4rem;"></i></span></div>
-      <div class="sk-name">Node.js</div>
-    </div>
-    <div class="sk sk-js" data-aos="zoom-in" data-aos-delay="160">
-      <div class="sk-ico-wrap"><span class="sk-ico"><i class="fab fa-js" style="color:#F7DF1E;font-size:2.4rem;"></i></span></div>
-      <div class="sk-name">JavaScript</div>
-    </div>
-    <div class="sk sk-sql" data-aos="zoom-in" data-aos-delay="200">
-      <div class="sk-ico-wrap"><span class="sk-ico"><i class="fas fa-database" style="color:#5BA3D4;font-size:2.2rem;"></i></span></div>
-      <div class="sk-name">MySQL</div>
-    </div>
-    <div class="sk sk-boo" data-aos="zoom-in" data-aos-delay="240">
-      <div class="sk-ico-wrap"><span class="sk-ico"><i class="fab fa-bootstrap" style="color:#9561E2;font-size:2.4rem;"></i></span></div>
-      <div class="sk-name">Bootstrap</div>
-    </div>
-    <div class="sk sk-htm" data-aos="zoom-in" data-aos-delay="280">
-      <div class="sk-ico-wrap"><span class="sk-ico"><i class="fab fa-html5" style="color:#E34F26;font-size:2.4rem;"></i></span></div>
-      <div class="sk-name">HTML5</div>
-    </div>
-    <div class="sk sk-css" data-aos="zoom-in" data-aos-delay="320">
-      <div class="sk-ico-wrap"><span class="sk-ico"><i class="fab fa-css3-alt" style="color:#2965F1;font-size:2.4rem;"></i></span></div>
-      <div class="sk-name">CSS3</div>
-    </div>
-    <div class="sk sk-git" data-aos="zoom-in" data-aos-delay="360">
-      <div class="sk-ico-wrap"><span class="sk-ico"><i class="fab fa-git-alt" style="color:#F05133;font-size:2.4rem;"></i></span></div>
-      <div class="sk-name">Git</div>
-    </div>
-    <div class="sk sk-fig" data-aos="zoom-in" data-aos-delay="400">
-      <div class="sk-ico-wrap"><span class="sk-ico"><i class="fab fa-figma" style="color:#F24E1E;font-size:2.4rem;"></i></span></div>
-      <div class="sk-name">Figma</div>
-    </div>
-    <div class="sk sk-api" data-aos="zoom-in" data-aos-delay="440">
-      <div class="sk-ico-wrap"><span class="sk-ico"><i class="fas fa-plug-circle-bolt" style="color:#a855f7;font-size:2.1rem;"></i></span></div>
-      <div class="sk-name">REST API</div>
-    </div>
+  <div class="sbento">
+    <div class="sk sk-php" data-aos="zoom-in" data-aos-delay="0"><div class="skiw"><span class="skico"><i class="fab fa-php" style="color:#9494D0;font-size:clamp(1.5rem,2.5vw,2.3rem);"></i></span></div><div class="skname">PHP</div></div>
+    <div class="sk sk-lar" data-aos="zoom-in" data-aos-delay="40"><div class="skiw"><span class="skico"><i class="fab fa-laravel" style="color:#FF4F3E;font-size:clamp(1.5rem,2.5vw,2.3rem);"></i></span></div><div class="skname">Laravel</div></div>
+    <div class="sk sk-rea" data-aos="zoom-in" data-aos-delay="80"><div class="skiw"><span class="skico"><i class="fab fa-react" style="color:#61DAFB;font-size:clamp(1.5rem,2.5vw,2.3rem);animation:spinR 8s linear infinite;"></i></span></div><div class="skname">React</div></div>
+    <div class="sk sk-nod" data-aos="zoom-in" data-aos-delay="120"><div class="skiw"><span class="skico"><i class="fab fa-node-js" style="color:#6ABF69;font-size:clamp(1.5rem,2.5vw,2.3rem);"></i></span></div><div class="skname">Node.js</div></div>
+    <div class="sk sk-js"  data-aos="zoom-in" data-aos-delay="160"><div class="skiw"><span class="skico"><i class="fab fa-js" style="color:#F7DF1E;font-size:clamp(1.5rem,2.5vw,2.3rem);"></i></span></div><div class="skname">JavaScript</div></div>
+    <div class="sk sk-sql" data-aos="zoom-in" data-aos-delay="200"><div class="skiw"><span class="skico"><i class="fas fa-database" style="color:#5BA3D4;font-size:clamp(1.4rem,2.3vw,2.1rem);"></i></span></div><div class="skname">MySQL</div></div>
+    <div class="sk sk-boo" data-aos="zoom-in" data-aos-delay="240"><div class="skiw"><span class="skico"><i class="fab fa-bootstrap" style="color:#9561E2;font-size:clamp(1.5rem,2.5vw,2.3rem);"></i></span></div><div class="skname">Bootstrap</div></div>
+    <div class="sk sk-htm" data-aos="zoom-in" data-aos-delay="280"><div class="skiw"><span class="skico"><i class="fab fa-html5" style="color:#E34F26;font-size:clamp(1.5rem,2.5vw,2.3rem);"></i></span></div><div class="skname">HTML5</div></div>
+    <div class="sk sk-css" data-aos="zoom-in" data-aos-delay="320"><div class="skiw"><span class="skico"><i class="fab fa-css3-alt" style="color:#2965F1;font-size:clamp(1.5rem,2.5vw,2.3rem);"></i></span></div><div class="skname">CSS3</div></div>
+    <div class="sk sk-git" data-aos="zoom-in" data-aos-delay="360"><div class="skiw"><span class="skico"><i class="fab fa-git-alt" style="color:#F05133;font-size:clamp(1.5rem,2.5vw,2.3rem);"></i></span></div><div class="skname">Git</div></div>
+    <div class="sk sk-fig" data-aos="zoom-in" data-aos-delay="400"><div class="skiw"><span class="skico"><i class="fab fa-figma" style="color:#F24E1E;font-size:clamp(1.5rem,2.5vw,2.3rem);"></i></span></div><div class="skname">Figma</div></div>
+    <div class="sk sk-api" data-aos="zoom-in" data-aos-delay="440"><div class="skiw"><span class="skico"><i class="fas fa-plug-circle-bolt" style="color:#a78bfa;font-size:clamp(1.4rem,2.2vw,2rem);"></i></span></div><div class="skname">REST API</div></div>
   </div>
 </section>
 
-<!-- ══ PROJECTS ══ -->
-<section id="projects" class="alt-bg">
+<!-- ══════════════════════════════════════════
+   PROJECTS — SPECTACULAR LAYOUT
+══════════════════════════════════════════ -->
+<section id="projects">
   <div data-aos="fade-up" style="text-align:center;">
-    <div class="sh" style="justify-content:center;"><div class="sh-line"></div><span data-ar="ما صنعته" data-en="What I Built">ما صنعته</span><div class="sh-line"></div></div>
-    <h2 class="st" style="text-align:center;"><span data-ar="مشاريعي" data-en="Projects">مشاريعي</span></h2>
-    <p class="ss" style="text-align:center;margin:0 auto;" data-ar="أعمال قمت ببنائها بشغف وإبداع" data-en="Works built with passion and creativity">أعمال قمت ببنائها بشغف وإبداع</p>
+    <div class="sh" style="justify-content:center;"><div class="sh-l"></div><span data-ar="ما صنعته" data-en="What I Built">ما صنعته</span><div class="sh-l"></div></div>
+    <h2 class="st" style="text-align:center;"><span data-ar="مشاريعي" data-en="My Projects">مشاريعي</span></h2>
+    <p class="ss" style="text-align:center;margin:0 auto;" data-ar="أعمال قمت ببنائها بشغف وإتقان" data-en="Works built with passion and precision">أعمال قمت ببنائها بشغف وإتقان</p>
   </div>
 
-  <div class="proj-grid">
-    <!-- P1 -->
-    <div class="pcard" data-aos="fade-up" data-aos-delay="0">
-      <div class="p-thumb">
-        <div class="p-glow" style="background:#f97316;"></div>
-        <i class="fas fa-store p-main-ico" style="color:#fb923c;--ico-clr:rgba(249,115,22,0.6);"></i>
-        <div class="p-badge">⭐ Featured</div>
-      </div>
-      <div class="p-body">
-        <div class="p-title" data-ar="متجر إلكتروني متكامل" data-en="Full E-Commerce Store">متجر إلكتروني متكامل</div>
-        <p class="p-desc" data-ar="متجر شامل مع سلة تسوق ولوحة تحكم إدارية ونظام دفع وإدارة كاملة للمنتجات." data-en="Full platform with shopping cart, admin dashboard, payment system and complete product management.">متجر شامل مع سلة تسوق ولوحة تحكم إدارية ونظام دفع وإدارة كاملة للمنتجات.</p>
-        <div class="p-tech">
-          <span class="tp" style="color:#9494D0;border-color:rgba(148,148,208,0.25);">PHP</span>
-          <span class="tp" style="color:#5BA3D4;border-color:rgba(91,163,212,0.25);">MySQL</span>
-          <span class="tp" style="color:#9561E2;border-color:rgba(149,97,226,0.25);">Bootstrap</span>
-          <span class="tp" style="color:#F7DF1E;border-color:rgba(247,223,30,0.25);">AJAX</span>
-        </div>
-        <a href="https://github.com/MohamedHossam161/Final-Project" target="_blank" class="p-link">
-          <i class="fab fa-github"></i><span data-ar="عرض على GitHub" data-en="View on GitHub">عرض على GitHub</span>
-        </a>
-      </div>
+  <!-- Featured Big Project -->
+  <div class="proj-feat" data-aos="fade-up" data-aos-delay="60">
+    <div class="pf-visual">
+      <div class="pf-glow1"></div>
+      <div class="pf-glow2"></div>
+      <i class="fas fa-store pf-ico" style="color:#fb923c;"></i>
+      <div class="pf-badge">⭐ Featured Project</div>
     </div>
-
-    <!-- P2 -->
-    <div class="pcard" data-aos="fade-up" data-aos-delay="100">
-      <div class="p-thumb">
-        <div class="p-glow" style="background:#FF4F3E;"></div>
-        <i class="fab fa-laravel p-main-ico" style="color:#FF4F3E;--ico-clr:rgba(255,79,62,0.6);"></i>
-        <div class="p-badge">🚀 Advanced</div>
+    <div class="pf-body">
+      <div class="pf-tag" data-ar="متجر إلكتروني" data-en="E-Commerce">متجر إلكتروني</div>
+      <h3 class="pf-title" data-ar="متجر إلكتروني متكامل" data-en="Full E-Commerce Store">متجر إلكتروني متكامل</h3>
+      <p class="pf-desc"
+        data-ar="متجر شامل يضم سلة تسوق ذكية، لوحة تحكم إدارية متكاملة، نظام دفع آمن، وإدارة كاملة للمنتجات والمستخدمين."
+        data-en="Full-featured store with smart shopping cart, integrated admin dashboard, secure payment system, and complete product & user management.">
+        متجر شامل يضم سلة تسوق ذكية، لوحة تحكم إدارية متكاملة، نظام دفع آمن، وإدارة كاملة للمنتجات والمستخدمين.
+      </p>
+      <div class="pf-tech">
+        <span class="tp" style="color:#9494D0;border-color:rgba(148,148,208,.25);">PHP</span>
+        <span class="tp" style="color:#5BA3D4;border-color:rgba(91,163,212,.25);">MySQL</span>
+        <span class="tp" style="color:#9561E2;border-color:rgba(149,97,226,.25);">Bootstrap</span>
+        <span class="tp" style="color:#F7DF1E;border-color:rgba(247,223,30,.25);">AJAX</span>
+        <span class="tp" style="color:#fb923c;border-color:rgba(251,146,60,.25);">Sessions</span>
       </div>
-      <div class="p-body">
-        <div class="p-title" data-ar="لوحة تحكم Laravel" data-en="Laravel Dashboard">لوحة تحكم Laravel</div>
-        <p class="p-desc" data-ar="لوحة تحكم متقدمة مع CRUD كامل، نظام مصادقة، وإدارة الصلاحيات." data-en="Advanced dashboard with full CRUD, authentication system, and permissions management.">لوحة تحكم متقدمة مع CRUD كامل، نظام مصادقة، وإدارة الصلاحيات.</p>
-        <div class="p-tech">
-          <span class="tp" style="color:#FF4F3E;border-color:rgba(255,79,62,0.25);">Laravel</span>
-          <span class="tp" style="color:#9494D0;border-color:rgba(148,148,208,0.25);">PHP</span>
-          <span class="tp" style="color:#5BA3D4;border-color:rgba(91,163,212,0.25);">MySQL</span>
-          <span class="tp" style="color:#a855f7;border-color:rgba(168,85,247,0.25);">Blade</span>
+      <a href="https://github.com/MohamedHossam161/Final-Project" target="_blank" class="pf-link">
+        <i class="fab fa-github"></i><span data-ar="عرض على GitHub" data-en="View on GitHub">عرض على GitHub</span>
+        <i class="fas fa-arrow-up-right-from-square" style="font-size:.65rem;margin-inline-start:2px;"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- 2 smaller projects -->
+  <div class="proj-row">
+    <!-- Laravel -->
+    <div class="pcard" style="--pc-g:linear-gradient(90deg,#FF4F3E,#f472b6);" data-aos="fade-right" data-aos-delay="0">
+      <div class="pthumb" style="background:linear-gradient(135deg,#0f0a1e,#200810);">
+        <div class="pglow" style="background:#FF4F3E;"></div>
+        <i class="fab fa-laravel pmico" style="color:#FF4F3E;filter:drop-shadow(0 0 22px rgba(255,79,62,.65));"></i>
+        <div class="pbadge">🚀 Advanced</div>
+      </div>
+      <div class="pbody">
+        <div class="ptitle" data-ar="لوحة تحكم Laravel" data-en="Laravel Dashboard">لوحة تحكم Laravel</div>
+        <p class="pdesc" data-ar="لوحة تحكم متقدمة مع CRUD كامل، نظام مصادقة قوي، وإدارة الصلاحيات والمستخدمين." data-en="Advanced dashboard with full CRUD, robust authentication system, and user permissions management.">لوحة تحكم متقدمة مع CRUD كامل، نظام مصادقة قوي، وإدارة الصلاحيات والمستخدمين.</p>
+        <div class="pf-tech" style="gap:6px;flex-wrap:wrap;">
+          <span class="tp" style="color:#FF4F3E;border-color:rgba(255,79,62,.25);font-size:.62rem;padding:3px 10px;">Laravel</span>
+          <span class="tp" style="color:#9494D0;border-color:rgba(148,148,208,.25);font-size:.62rem;padding:3px 10px;">PHP</span>
+          <span class="tp" style="color:#5BA3D4;border-color:rgba(91,163,212,.25);font-size:.62rem;padding:3px 10px;">MySQL</span>
+          <span class="tp" style="color:#a78bfa;border-color:rgba(167,139,250,.25);font-size:.62rem;padding:3px 10px;">Blade</span>
         </div>
-        <a href="#" onclick="showT(lang==='ar'?'🚀 قريباً جداً!':'🚀 Coming very soon!')" class="p-link">
+        <a href="#" onclick="showT(lang==='ar'?'🚀 قريباً جداً!':'🚀 Coming very soon!')" class="plink">
           <i class="fas fa-hourglass-half"></i><span data-ar="قريباً..." data-en="Coming Soon...">قريباً...</span>
         </a>
       </div>
     </div>
 
-    <!-- P3 -->
-    <div class="pcard" data-aos="fade-up" data-aos-delay="200">
-      <div class="p-thumb">
-        <div class="p-glow" style="background:#61DAFB;"></div>
-        <i class="fab fa-react p-main-ico" style="color:#61DAFB;--ico-clr:rgba(97,218,251,0.6);animation:spinR 8s linear infinite;"></i>
-        <div class="p-badge">⚛️ Modern</div>
+    <!-- React -->
+    <div class="pcard" style="--pc-g:linear-gradient(90deg,#61DAFB,#06b6d4);" data-aos="fade-left" data-aos-delay="0">
+      <div class="pthumb" style="background:linear-gradient(135deg,#050f1a,#071824);">
+        <div class="pglow" style="background:#61DAFB;"></div>
+        <i class="fab fa-react pmico" style="color:#61DAFB;filter:drop-shadow(0 0 22px rgba(97,218,251,.65));animation:spinR 8s linear infinite;"></i>
+        <div class="pbadge">⚛️ Modern</div>
       </div>
-      <div class="p-body">
-        <div class="p-title" data-ar="تطبيق React متكامل" data-en="Full React Application">تطبيق React متكامل</div>
-        <p class="p-desc" data-ar="تطبيق حديث مع React Router وRedux وتكامل مع API خارجي وتصميم متجاوب." data-en="Modern app with React Router, Redux, external API integration, and fully responsive design.">تطبيق حديث مع React Router وRedux وتكامل مع API خارجي وتصميم متجاوب.</p>
-        <div class="p-tech">
-          <span class="tp" style="color:#61DAFB;border-color:rgba(97,218,251,0.25);">React</span>
-          <span class="tp" style="color:#a855f7;border-color:rgba(168,85,247,0.25);">Redux</span>
-          <span class="tp" style="color:#22d3ee;border-color:rgba(34,211,238,0.25);">Axios</span>
-          <span class="tp" style="color:#9561E2;border-color:rgba(149,97,226,0.25);">Bootstrap</span>
+      <div class="pbody">
+        <div class="ptitle" data-ar="تطبيق React متكامل" data-en="Full React Application">تطبيق React متكامل</div>
+        <p class="pdesc" data-ar="تطبيق حديث مع React Router وRedux وتكامل مع API خارجي وتصميم متجاوب بالكامل." data-en="Modern app with React Router, Redux, external API integration, and fully responsive design.">تطبيق حديث مع React Router وRedux وتكامل مع API خارجي وتصميم متجاوب بالكامل.</p>
+        <div class="pf-tech" style="gap:6px;flex-wrap:wrap;">
+          <span class="tp" style="color:#61DAFB;border-color:rgba(97,218,251,.25);font-size:.62rem;padding:3px 10px;">React</span>
+          <span class="tp" style="color:#a78bfa;border-color:rgba(167,139,250,.25);font-size:.62rem;padding:3px 10px;">Redux</span>
+          <span class="tp" style="color:#67e8f9;border-color:rgba(103,232,249,.25);font-size:.62rem;padding:3px 10px;">Axios</span>
+          <span class="tp" style="color:#9561E2;border-color:rgba(149,97,226,.25);font-size:.62rem;padding:3px 10px;">Bootstrap</span>
         </div>
-        <a href="#" onclick="showT(lang==='ar'?'🚀 قريباً جداً!':'🚀 Coming very soon!')" class="p-link">
+        <a href="#" onclick="showT(lang==='ar'?'🚀 قريباً جداً!':'🚀 Coming very soon!')" class="plink">
           <i class="fas fa-hourglass-half"></i><span data-ar="قريباً..." data-en="Coming Soon...">قريباً...</span>
         </a>
       </div>
     </div>
   </div>
 
-  <div style="text-align:center;margin-top:50px;" data-aos="fade-up">
-    <a href="https://github.com/MohamedHossam161" target="_blank" class="btn-ghost">
-      <i class="fab fa-github"></i><span data-ar="كل مشاريعي على GitHub" data-en="All projects on GitHub">كل مشاريعي على GitHub</span>
+  <div style="text-align:center;margin-top:clamp(30px,4vw,48px);" data-aos="fade-up">
+    <a href="https://github.com/MohamedHossam161" target="_blank" class="bg">
+      <i class="fab fa-github"></i><span data-ar="جميع مشاريعي على GitHub" data-en="All Projects on GitHub">جميع مشاريعي على GitHub</span>
     </a>
   </div>
 </section>
 
-<!-- ══ CONTACT ══ -->
-<section id="contact">
+<!-- ══════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════ -->
+<section id="contact" class="alt">
   <div data-aos="fade-up" style="text-align:center;">
-    <div class="sh" style="justify-content:center;"><div class="sh-line"></div><span data-ar="دعنا نتحدث" data-en="Let's Talk">دعنا نتحدث</span><div class="sh-line"></div></div>
+    <div class="sh" style="justify-content:center;"><div class="sh-l"></div><span data-ar="دعنا نتحدث" data-en="Let's Talk">دعنا نتحدث</span><div class="sh-l"></div></div>
     <h2 class="st" style="text-align:center;"><span data-ar="تواصل معي" data-en="Contact Me">تواصل معي</span></h2>
-    <p class="ss" style="text-align:center;margin:0 auto;" data-ar="يسعدني سماعك في أي وقت 👋" data-en="I'd love to hear from you anytime 👋">يسعدني سماعك في أي وقت 👋</p>
+    <p class="ss" style="text-align:center;margin:0 auto;" data-ar="يسعدني سماعك — أنا دايماً هنا 👋" data-en="I'd love to hear from you — always here 👋">يسعدني سماعك — أنا دايماً هنا 👋</p>
   </div>
 
-  <div class="contact-grid">
-    <div class="contact-tiles" data-aos="fade-right" data-aos-delay="100">
+  <div class="cg">
+    <div class="ctiles" data-aos="fade-right" data-aos-delay="80">
       <a class="ctile" href="tel:01033879385" onclick="cp('01033879385')">
-        <div class="ctile-ico"><i class="fas fa-phone"></i></div>
-        <div><div class="ctile-lbl" data-ar="الهاتف" data-en="Phone">الهاتف</div><div class="ctile-val">01033879385</div></div>
+        <div class="ctilo"><i class="fas fa-phone"></i></div>
+        <div><div class="ctlbl" data-ar="الهاتف" data-en="Phone">الهاتف</div><div class="ctval">01033879385</div></div>
       </a>
       <a class="ctile" href="mailto:Mohamedhos134@gmail.com" onclick="cp('Mohamedhos134@gmail.com')">
-        <div class="ctile-ico"><i class="fas fa-envelope"></i></div>
-        <div><div class="ctile-lbl" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</div><div class="ctile-val">Mohamedhos134@gmail.com</div></div>
+        <div class="ctilo"><i class="fas fa-envelope"></i></div>
+        <div><div class="ctlbl" data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</div><div class="ctval">Mohamedhos134@gmail.com</div></div>
       </a>
       <div class="ctile">
-        <div class="ctile-ico"><i class="fas fa-location-dot"></i></div>
-        <div><div class="ctile-lbl" data-ar="الموقع" data-en="Location">الموقع</div><div class="ctile-val" data-ar="أسيوط، مصر 🇪🇬" data-en="Assiut, Egypt 🇪🇬">أسيوط، مصر 🇪🇬</div></div>
+        <div class="ctilo"><i class="fas fa-location-dot"></i></div>
+        <div><div class="ctlbl" data-ar="الموقع" data-en="Location">الموقع</div><div class="ctval" data-ar="أسيوط، مصر 🇪🇬" data-en="Assiut, Egypt 🇪🇬">أسيوط، مصر 🇪🇬</div></div>
       </div>
       <a class="ctile" href="https://github.com/MohamedHossam161" target="_blank">
-        <div class="ctile-ico"><i class="fab fa-github"></i></div>
-        <div><div class="ctile-lbl">GitHub</div><div class="ctile-val">MohamedHossam161</div></div>
+        <div class="ctilo"><i class="fab fa-github"></i></div>
+        <div><div class="ctlbl">GitHub</div><div class="ctval">MohamedHossam161</div></div>
       </a>
-      <div class="soc-row">
+      <div class="srow">
         <a href="https://github.com/MohamedHossam161" target="_blank" class="soc"><i class="fab fa-github"></i></a>
         <a href="#" onclick="showT('LinkedIn — قريباً! 🚀')" class="soc"><i class="fab fa-linkedin-in"></i></a>
         <a href="#" onclick="showT('X (Twitter) — قريباً! 🚀')" class="soc"><i class="fab fa-x-twitter"></i></a>
@@ -909,16 +882,19 @@ footer{
       </div>
     </div>
 
-    <div class="cform" data-aos="fade-left" data-aos-delay="200">
-      <div class="cform-title" data-ar="أرسل لي رسالة ✉️" data-en="Send a message ✉️">أرسل لي رسالة ✉️</div>
+    <div class="cform" data-aos="fade-left" data-aos-delay="160">
+      <div class="cform-t" data-ar="أرسل لي رسالة ✉️" data-en="Send me a message ✉️">أرسل لي رسالة ✉️</div>
       <form onsubmit="submitF(event)">
-        <div class="fr">
+        <div class="frow">
           <div class="fg"><label class="fl" data-ar="الاسم" data-en="Name">الاسم</label><input class="fi" id="fn" required placeholder="محمد..."></div>
           <div class="fg"><label class="fl" data-ar="البريد" data-en="Email">البريد</label><input class="fi" type="email" id="fe" required placeholder="email@..."></div>
         </div>
         <div class="fg"><label class="fl" data-ar="الموضوع" data-en="Subject">الموضوع</label><input class="fi" id="fs" required placeholder="..."></div>
-        <div class="fg"><label class="fl" data-ar="رسالتك" data-en="Your message">رسالتك</label><textarea class="fi" id="fm" required placeholder="..."></textarea></div>
-        <button type="submit" class="fsubmit"><i class="fas fa-paper-plane"></i><span data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</span></button>
+        <div class="fg"><label class="fl" data-ar="رسالتك" data-en="Message">رسالتك</label><textarea class="fi" id="fm" required placeholder="..."></textarea></div>
+        <button type="submit" class="fsub">
+          <i class="fas fa-paper-plane"></i>
+          <span data-ar="إرسال الرسالة" data-en="Send Message">إرسال الرسالة</span>
+        </button>
       </form>
     </div>
   </div>
@@ -926,46 +902,46 @@ footer{
 
 <!-- FOOTER -->
 <footer>
-  <span class="f-logo">MH.</span>
-  <div class="soc-row" style="justify-content:center;margin-bottom:18px;">
+  <span class="flogo">MH.</span>
+  <div class="srow" style="justify-content:center;margin-bottom:16px;">
     <a href="https://github.com/MohamedHossam161" target="_blank" class="soc"><i class="fab fa-github"></i></a>
     <a href="#" onclick="showT('LinkedIn — قريباً!')" class="soc"><i class="fab fa-linkedin-in"></i></a>
     <a href="mailto:Mohamedhos134@gmail.com" class="soc"><i class="fas fa-envelope"></i></a>
   </div>
-  <p class="f-copy">© 2026 Mohamed Hossam · <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved">جميع الحقوق محفوظة</span></p>
+  <p class="fcopy">© 2026 Mohamed Hossam · <span data-ar="جميع الحقوق محفوظة" data-en="All rights reserved">جميع الحقوق محفوظة</span></p>
 </footer>
 
-<style>
-@keyframes spinR{to{transform:rotate(360deg);}}
-</style>
+<style>@keyframes spinR{to{transform:rotate(360deg);}}</style>
 
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 <script>
-AOS.init({duration:750,once:true,easing:'ease-out-cubic'});
+/* ── AOS ── */
+AOS.init({duration:700,once:true,easing:'ease-out-cubic',offset:60});
 
-/* CURSOR */
+/* ── CURSOR ── */
 const C=document.getElementById('C'),CR=document.getElementById('CR');
 let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;C.style.cssText+=`left:${mx}px;top:${my}px;`;});
-(function rf(){rx+=(mx-rx)*0.11;ry+=(my-ry)*0.11;CR.style.cssText+=`left:${rx}px;top:${ry}px;`;requestAnimationFrame(rf);})();
-document.querySelectorAll('a,button,.sk,.pcard,.ctile').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{C.classList.add('big');CR.classList.add('big');});
-  el.addEventListener('mouseleave',()=>{C.classList.remove('big');CR.classList.remove('big');});
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;C.style.left=mx+'px';C.style.top=my+'px';});
+(function rf(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;CR.style.left=rx+'px';CR.style.top=ry+'px';requestAnimationFrame(rf);})();
+document.querySelectorAll('a,button,.sk,.pcard,.proj-feat,.ccard,.ctile').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{C.classList.add('on');CR.classList.add('on');});
+  el.addEventListener('mouseleave',()=>{C.classList.remove('on');CR.classList.remove('on');});
 });
 
-/* THEME */
-let dark=localStorage.getItem('th')==='light'?false:true;
+/* ── THEME ── */
+let dark=localStorage.getItem('th')!=='light';
 function applyTheme(){
   document.body.classList.toggle('dark',dark);
   document.body.classList.toggle('light',!dark);
-  const btn=document.getElementById('tbtxt');
-  btn.setAttribute('data-ar', dark?'فاتح':'داكن');
-  btn.setAttribute('data-en', dark?'Light':'Dark');
+  document.getElementById('tbtxt').setAttribute('data-ar',dark?'فاتح':'داكن');
+  document.getElementById('tbtxt').setAttribute('data-en',dark?'Light':'Dark');
+  // update hmask
+  document.querySelector('.hmask').style.background='';
 }
 function toggleTheme(){dark=!dark;localStorage.setItem('th',dark?'dark':'light');applyTheme();applyLang();}
 applyTheme();
 
-/* LANGUAGE */
+/* ── LANGUAGE ── */
 let lang=localStorage.getItem('lg')||'ar';
 function applyLang(){
   document.querySelectorAll('[data-ar],[data-en]').forEach(el=>{
@@ -975,24 +951,20 @@ function applyLang(){
   document.documentElement.lang=lang;
   document.body.dir=lang==='ar'?'rtl':'ltr';
   document.getElementById('lbtxt').textContent=lang==='ar'?'EN':'AR';
-  document.querySelectorAll('.fi').forEach(f=>{
-    if(f.id==='fn') f.placeholder=lang==='ar'?'محمد...':'Mohamed...';
-    if(f.id==='fe') f.placeholder='email@example.com';
-    if(f.id==='fs') f.placeholder=lang==='ar'?'موضوع الرسالة...':'Subject...';
-    if(f.id==='fm') f.placeholder=lang==='ar'?'رسالتك هنا...':'Your message here...';
-  });
+  // Update placeholders
+  const pl={fn:['محمد...','Mohamed...'],fe:['بريدك@هنا','email@here'],fs:['موضوع الرسالة...','Message subject...'],fm:['رسالتك هنا...','Your message here...']};
+  Object.entries(pl).forEach(([id,vals])=>{const el=document.getElementById(id);if(el)el.placeholder=vals[lang==='ar'?0:1];});
 }
 function toggleLang(){lang=lang==='ar'?'en':'ar';localStorage.setItem('lg',lang);applyLang();}
 applyLang();
 
-/* TYPED */
-const typed_ar=['مطوّر ويب كامل','خبير PHP & Laravel','مطوّر React.js','Full Stack Developer'];
-const typed_en=['Full Stack Developer','PHP & Laravel Expert','React.js Developer','Web Artisan'];
+/* ── TYPED ── */
+const T_AR=['مطوّر ويب كامل','خبير PHP & Laravel','مطوّر React.js','Full Stack Dev'];
+const T_EN=['Full Stack Developer','PHP & Laravel Expert','React.js Developer','Web Artisan'];
 let ti=0,ci=0,del=false;
-const tel=document.getElementById('htyped');
+const tel=document.getElementById('typed');
 function typeIt(){
-  const arr=lang==='ar'?typed_ar:typed_en;
-  const cur=arr[ti];
+  const arr=lang==='ar'?T_AR:T_EN,cur=arr[ti];
   del?(tel.textContent=cur.slice(0,--ci)):(tel.textContent=cur.slice(0,++ci));
   if(!del&&ci===cur.length){del=true;setTimeout(typeIt,1800);}
   else if(del&&ci===0){del=false;ti=(ti+1)%arr.length;setTimeout(typeIt,400);}
@@ -1000,19 +972,22 @@ function typeIt(){
 }
 typeIt();
 
-/* NAVBAR + ACTIVE LINKS */
-const navEl=document.getElementById('nav');
-const sections=document.querySelectorAll('section[id]');
+/* ── NAVBAR ── */
+const nav=document.getElementById('nav');
+const secs=[...document.querySelectorAll('section[id]')];
+let ticking=false;
 window.addEventListener('scroll',()=>{
-  navEl.classList.toggle('scrolled',scrollY>60);
-  let active='';
-  sections.forEach(s=>{if(scrollY>=s.offsetTop-130)active=s.id;});
-  document.querySelectorAll('.nav-links a,.mob-menu a').forEach(a=>{
-    a.classList.toggle('active',a.getAttribute('href')==='#'+active);
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    nav.classList.toggle('scrolled',scrollY>60);
+    let act='';
+    secs.forEach(s=>{if(scrollY>=s.offsetTop-130)act=s.id;});
+    document.querySelectorAll('.nl a,.mob a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+act));
+    ticking=false;
   });
 });
 
-/* SMOOTH SCROLL */
+/* ── SMOOTH SCROLL ── */
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
   a.addEventListener('click',e=>{
     const t=document.querySelector(a.getAttribute('href'));
@@ -1020,10 +995,12 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{
   });
 });
 
-/* MOBILE MENU */
-function toggleMob(){document.getElementById('mobMenu').classList.toggle('open');}
+/* ── MOBILE MENU ── */
+const mob=document.getElementById('mob');
+function toggleMob(){mob.classList.toggle('open');}
+function closeMob(){mob.classList.remove('open');}
 
-/* TOAST */
+/* ── TOAST ── */
 let tt;
 function showT(msg){
   clearTimeout(tt);
@@ -1037,11 +1014,11 @@ function cp(txt){
   showT((lang==='ar'?'✅ تم نسخ: ':'✅ Copied: ')+txt);
 }
 
-/* FORM */
+/* ── FORM ── */
 function submitF(e){
   e.preventDefault();
   const n=document.getElementById('fn').value;
-  showT(lang==='ar'?`✉️ شكراً ${n}! رسالتك في الطريق`:`✉️ Thanks ${n}! Message on the way`);
+  showT(lang==='ar'?`✉️ شكراً ${n}! رسالتك في الطريق`:`✉️ Thanks ${n}! Message sent`);
   e.target.reset();
 }
 </script>
